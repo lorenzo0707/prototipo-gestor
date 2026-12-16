@@ -413,6 +413,17 @@ h1{font-weight:600;letter-spacing:-.018em} h2{font-size:1.1875rem;letter-spacing
 .trava{border:1px solid #ecd3a4;border-radius:10px;background:#fdf8ee;margin-bottom:16px;padding:0 14px}
 .trava summary{cursor:pointer;padding:12px 0;font-weight:600}.trava .lista{border-top:1px solid #ecd3a4}
 .trava small.motivo{color:#6f4300}
+.porta .marca-lado p{text-wrap:balance}
+.login h2{font-size:1.75rem;margin-bottom:4px}.porta .login p{color:var(--suave);margin:0 0 20px}
+.porta .login{padding:24px 20px}.porta .login .campo input{color:var(--tinta)}
+.campo-senha{position:relative}.campo-senha input{padding-right:92px}
+.porta .login .campo-senha button{position:absolute;right:1px;bottom:1px;width:auto;min-height:44px;padding:0 14px;border:0;font-size:.875rem;font-weight:600;color:var(--pinho-medio)}
+.porta .login .bt{width:auto;min-height:44px;padding:0 16px;border:1px solid #c6d2d8;justify-content:center}.porta .login .bt.cheio{width:100%;min-height:48px;border-color:var(--pinho)}
+.porta .login .bt.p:hover{color:#fff}.porta .login button:hover{transform:none}
+.porta .login .atalho{width:auto;border:0;min-height:44px;padding:0;margin-top:6px;color:var(--pinho-medio);text-decoration:underline;text-underline-offset:3px}
+.teste{margin-top:14px;border-top:1px solid var(--linha);padding-top:6px;font-size:.9375rem}.teste summary{cursor:pointer;padding:12px 0;color:var(--suave)}.porta .login .teste p{margin-bottom:12px}
+.provisoria{font:600 1.25rem/1.4 Consolas,monospace;letter-spacing:.06em;user-select:all}
+@media(min-width:900px){.porta .login{padding:48px clamp(32px,5vw,80px)}.login>*{width:100%;max-width:420px}.porta .login .atalho{align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -466,11 +477,11 @@ const E = {
   eu:null, tela:"hoje", dia:null, escopo:"todas", situacao:"abertas", area:"", busca:"", cliente:null,
   ligadas:{prev:true,trab:true},
   equipe:[
-    {id:"h",nome:"Helena Prado",papel:"Sócia",nivel:"dono",oab:"OAB/RS 000.001"},
-    {id:"r",nome:"Rafael Nunes",papel:"Advogado",nivel:"adv",oab:"OAB/RS 000.002"},
-    {id:"c",nome:"Camila Torres",papel:"Advogada",nivel:"adv",oab:"OAB/RS 000.003"},
-    {id:"d",nome:"Davi Rocha",papel:"Recepção",nivel:"rec"},
-    {id:"f",nome:"Bianca Lemos",papel:"Financeiro",nivel:"fin"}],
+    {id:"h",nome:"Helena Prado",papel:"Sócia",nivel:"dono",oab:"OAB/RS 000.001",mail:"socia@prado.exemplo",senha:"prado2026"},
+    {id:"r",nome:"Rafael Nunes",papel:"Advogado",nivel:"adv",oab:"OAB/RS 000.002",mail:"advogado@prado.exemplo",senha:"prado2026"},
+    {id:"c",nome:"Camila Torres",papel:"Advogada",nivel:"adv",oab:"OAB/RS 000.003",mail:"advogada@prado.exemplo",senha:"prado2026"},
+    {id:"d",nome:"Davi Rocha",papel:"Recepção",nivel:"rec",mail:"recepcao@prado.exemplo",senha:"prado2026"},
+    {id:"f",nome:"Bianca Lemos",papel:"Financeiro",nivel:"fin",mail:"financeiro@prado.exemplo",senha:"prado2026"}],
   clientes:[
     {id:1,nome:"Antônio Ferraz",area:"prev",caso:"Aposentadoria por idade rural",fase:"Exigência do INSS",quem:"r"},
     {id:2,nome:"Marlene Dutra",area:"prev",caso:"Auxílio por incapacidade temporária",fase:"Perícia marcada",quem:"c"},
@@ -813,7 +824,7 @@ const TELAS = {
     if(E.finAba==="receber") corpo=(grupoFin("Atrasados",at,1)+grupoFin("Vence hoje",ab.filter(x=>x.dt===HOJE),1)+grupoFin("Depois",ab.filter(x=>faltam(x.dt)>0),1))||vazio("Nada a receber","Toque em Novo para cadastrar um valor.");
     else if(E.finAba==="pagos") corpo=(grupoFin("Notas fiscais para emitir",nt,"nota")+grupoFin("Recebidos",pg.filter(x=>x.nf!=="depois")))||vazio("Nenhum pagamento ainda","Os pagamentos registrados aparecem aqui.");
     else corpo=grupoFin("Pagas pelo escritório",ds)||vazio("Nenhuma despesa","Cadastre as custas que o escritório pagou por um cliente.");
-    return topo("Financeiro","Honorários e despesas dos casos",soFin()?`<button class="so-cel" data-a="sair" aria-label="Trocar de pessoa">${bola(E.eu,"g")}</button>`:"")
+    return topo("Financeiro","Honorários e despesas dos casos",soFin()?`<button class="so-cel" data-a="querosair" aria-label="Sair">${bola(E.eu,"g")}</button>`:"")
       +`<dl class="resumo"><div><dt>Recebido neste mês</dt><dd class="num">${real(somaV(mes))}</dd></div><div><dt>A receber</dt><dd class="num">${real(somaV(ab))}</dd></div><div class="atraso"><dt>Desse total, atrasado</dt><dd class="num">${real(somaV(at))}</dd></div></dl>`
       +(nt.length&&E.finAba!=="pagos"?`<button class="chegou" data-a="filtro" data-campo="finAba" data-v="pagos">${plural(nt.length,"nota fiscal para emitir","notas fiscais para emitir")}<span>Ver</span></button>`:"")
       +troca("finAba",[["receber","A receber"],["pagos","Recebidos"],["despesas","Despesas"]])+corpo;
@@ -843,7 +854,7 @@ const TELAS = {
     const n=(v,nome,valor,nota,mini,c="")=>`<button data-a="painel" data-v="${v}"><span>${nome}</span><strong class="num ${c}">${valor}</strong><div class="mini" aria-hidden="true">${mini}</div><small class="${nota[0]}">${nota[1]}</small></button>`;
     const equipe=dono()?E.equipe.filter(p=>p.nivel!=="fin").map(p=>{const x=E.tarefas.filter(t=>!t.ok&&t.quem===p.id&&areaOk(cliente(t.cli).area));return {p,n:x.length,v:x.filter(t=>faltam(t.dt)<0).length}}).sort((a,b)=>b.v-a.v||b.n-a.n):[];
     const maxEq=Math.max(1,...equipe.map(x=>x.n));
-    return `<section class="abre">`+topo("Painel do escritório",saudacao(new Date().getHours())+", "+esc(eu().nome)+" · "+dt,`<div class="acoes"><button class="sino" data-a="ir" data-v="avisos" aria-label="${nAv?plural(nAv,"aviso hoje","avisos hoje"):"Avisos no celular"}">${ic("avisos")}${nAv?`<b class="num">${nAv}</b>`:""}</button><button class="so-cel" data-a="sair" aria-label="Trocar de pessoa">${bola(E.eu,"g")}</button></div>`)
+    return `<section class="abre">`+topo("Painel do escritório",saudacao(new Date().getHours())+", "+esc(eu().nome)+" · "+dt,`<div class="acoes"><button class="sino" data-a="ir" data-v="avisos" aria-label="${nAv?plural(nAv,"aviso hoje","avisos hoje"):"Avisos no celular"}">${ic("avisos")}${nAv?`<b class="num">${nAv}</b>`:""}</button><button class="so-cel" data-a="querosair" aria-label="Sair">${bola(E.eu,"g")}</button></div>`)
       +"</section>"+quadrosEquipe()+regua()
       +`<section class="numeros" aria-label="Resumo">${n("clientes","Processos ativos",cs,["",porArea.length>1?Object.keys(AREAS).filter(a=>meusCs.some(c=>c.area===a)).map(a=>meusCs.filter(c=>c.area===a).length+" "+a+".").join(", "):dono()||eu().nivel==="rec"?"no escritório":"no seu nome"],porArea.map((x,i)=>`<i class="${i?"l":"p"}" style="flex:${x}"></i>`).join(""))}${n("revisao","Aguardando revisão",rv,dv?["v",plural(dv,"devolvida","devolvidas")]:["",dono()?"esperando você":"com a sócia"],emRevisao("espera").slice(0,5).map(t=>bola(t.quem)).join("")||"<i></i>")}${n("prazos","Prazos de hoje a 7 dias",pz7,pzv?["v",plural(pzv,"vencido","vencidos")]:["","nenhum vencido"],Array.from({length:8},(_,i)=>`<i class="${pz.some(t=>t.dt===iso(daqui(i)))?"l":""}"></i>`).join(""))}${podeFin()?n("financeiro","Faturamento do mês",real(pago),["","de "+real(previsto)+" previstos"],`<i class="p" style="flex:${pago}"></i><i style="flex:${Math.max(0,previsto-pago)}"></i>`,"longo"):n("agenda","Atendimentos hoje",ag.length,["",ag.length?"o primeiro às "+ag[0].hora:"agenda livre"],ag.slice(0,3).map(a=>`<em>${a.hora}</em>`).join("")||"<i></i>")}</section>`
       +`<div class="recados">`
@@ -875,9 +886,9 @@ const TELAS = {
       +(l.length?"":vazio("Nenhuma data futura","Elas aparecem conforme as áreas ligadas."));
   },
   equipe(){
-    return topo("Equipe","Quem está com o quê")+`<div class="lista">${E.equipe.map(p=>{const x=E.tarefas.filter(t=>!t.ok&&t.quem===p.id&&areaOk(cliente(t.cli).area)),v=x.filter(t=>faltam(t.dt)<0).length;
+    return topo("Equipe","Quem está com o quê",dono()?'<button class="bt p" data-a="novofunc">Novo funcionário</button>':"")+`<div class="lista">${E.equipe.map(p=>{const x=E.tarefas.filter(t=>!t.ok&&t.quem===p.id&&areaOk(cliente(t.cli).area)),v=x.filter(t=>faltam(t.dt)<0).length;
       return `<div class="linha com-folga">${bola(p.id,"g")}<span class="corpo" style="padding-left:10px"><b>${esc(p.nome)}</b><small>${p.papel}${p.fin?", cuida do financeiro":""}</small></span><span class="fim"><span class="quando num">${plural(x.length,"aberta","abertas")}</span>${v?`<span class="quando v num">${plural(v,"vencida","vencidas")}</span>`:""}</span></div>`}).join("")}</div>`
-      +(dono()?`<section class="grupo" style="margin-top:24px"><header><h2>Quem cuida do financeiro</h2></header><div class="lista">${E.equipe.filter(p=>p.nivel==="adv"||p.nivel==="rec").map(p=>`<button class="interruptor" role="switch" aria-checked="${!!p.fin}" data-a="tagfin" data-v="${p.id}"><span><b>${esc(p.nome)}</b><small class="suave peq" style="display:block">${p.fin?"Vê valores e registra pagamentos, além do trabalho normal":"Não vê nenhum valor"}</small></span><i></i></button>`).join("")}</div></section>`:"");
+      +(dono()?`<section class="grupo" style="margin-top:24px"><header><h2>Acessos</h2></header><div class="lista">${E.equipe.map(p=>`<button class="interruptor" data-a="acesso" data-v="${p.id}"><span><b>${esc(p.nome)}</b><small class="suave peq" style="display:block;overflow-wrap:anywhere">${esc(p.mail)}</small></span><span class="selo ${p.off?"volta":p.troca?"prazo":""}">${p.off?"Desligado":p.troca?"1º acesso":"Ligado"}</span></button>`).join("")}</div></section><section class="grupo" style="margin-top:24px"><header><h2>Quem cuida do financeiro</h2></header><div class="lista">${E.equipe.filter(p=>p.nivel==="adv"||p.nivel==="rec").map(p=>`<button class="interruptor" role="switch" aria-checked="${!!p.fin}" data-a="tagfin" data-v="${p.id}"><span><b>${esc(p.nome)}</b><small class="suave peq" style="display:block">${p.fin?"Vê valores e registra pagamentos, além do trabalho normal":"Não vê nenhum valor"}</small></span><i></i></button>`).join("")}</div></section>`:"");
   },
   ajustes(){
     if(!dono()) return vazio("Área da sócia","Só quem administra o escritório vê esta tela.");
@@ -916,9 +927,17 @@ function proximoPrazo(){
   const t=E.tarefas.filter(t=>t.tipo==="prazo"&&!t.ok&&faltam(t.dt)>=0&&areaOk(cliente(t.cli).area)&&(dono()||minha(t))).sort(ordem)[0];
   return t?`<button class="proximo" data-a="abrir" data-id="${t.id}"><small>Próximo prazo</small><b>${t.dt===HOJE?"Hoje":data(t.dt).toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</b><small>${esc(t.t)}</small></button>`:"";
 }
+/* entrada: e-mail e senha de cada pessoa. Nunca lista quem trabalha no escritório. */
+const senhaCampo = (nome,rotulo,auto) => `<div class="campo-senha">${campo(rotulo,`<input type="password" name="${nome}" autocomplete="${auto}" autocapitalize="none" spellcheck="false">`)}<button type="button" data-a="versenha" aria-pressed="false" aria-label="Mostrar a senha: ${rotulo}">Mostrar</button></div>`;
+const ACESSOS = [["h","Sócia"],["r","Advogado"],["d","Recepção"],["f","Financeiro"]];
+function telaEntrar(){
+  if(E.trocar) return `<h2>Crie a sua senha</h2><p>É o seu primeiro acesso. Só você vai saber esta senha.</p><form data-f="novasenha" novalidate>${senhaCampo("s1","Nova senha, com pelo menos 8 caracteres","new-password")}${senhaCampo("s2","Repita a nova senha","new-password")}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Salvar e entrar</button></form><button class="atalho" data-a="sair">Voltar</button>`;
+  return `<h2>Entrar</h2><p>Use o e-mail e a senha do seu acesso.</p><form data-f="login" novalidate>${campo("E-mail",'<input type="email" name="mail" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email">')}${senhaCampo("senha","Senha","current-password")}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Entrar</button></form><button class="atalho" data-a="esqueci">Esqueci a senha</button>
+  <details class="teste"><summary>Acessos para testar o protótipo</summary><p>Toque num perfil para preencher e depois em Entrar. Isto não existe na versão real.</p><div class="bts">${ACESSOS.map(([id,n])=>`<button class="bt" data-a="preencher" data-v="${id}">${n}</button>`).join("")}</div></details>`;
+}
 function desenhar(subir){
   if(!E.eu){
-    $("#raiz").innerHTML=`<main class="porta"><div><div class="marca-lado">${E.marca.logo?`<span class="placa">${logo()}</span>`:""}<h1>Gestor de Escritórios</h1><p>Protótipo com dados inventados. Escolha por quem entrar para ver o que cada pessoa enxerga.</p><div class="ritmo" aria-hidden="true">${[62,28,44,80,36,18,24,70,40,100,52,30,20,58].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*45}ms"></i>`).join("")}</div></div><div class="pessoas">${E.equipe.filter(p=>p.id!=="c").map(p=>`<button data-a="entrar" data-v="${p.id}">${bola(p.id,"g")}<span><b>${p.nome}</b><small>${{dono:"Sócia: vê tudo e distribui o serviço",adv:"Advogado: vê as próprias tarefas primeiro",rec:"Recepção: cadastra o que chega",fin:"Financeiro: cuida só de valores e pagamentos"}[p.nivel]}</small></span></button>`).join("")}</div></div></main>`;
+    $("#raiz").innerHTML=`<main class="porta"><div><div class="marca-lado">${E.marca.logo?`<span class="placa">${logo()}</span>`:""}<h1>Gestor de Escritórios</h1><p>Prazos, clientes e tarefas do escritório num lugar só.</p><div class="ritmo" aria-hidden="true">${[62,28,44,80,36,18,24,70,40,100,52,30,20,58].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*45}ms"></i>`).join("")}</div></div><div class="pessoas login">${telaEntrar()}</div></div></main>`;
     return;
   }
   if(!menu().includes(E.tela)) E.tela=menu()[0];
@@ -926,9 +945,9 @@ function desenhar(subir){
   const nav=(k,n)=>`aria-label="${n}" data-a="ir" data-v="${k}" ${E.tela===k?'aria-current="page"':""}`;
   $("#raiz").innerHTML=`<div class="app em-${E.tela}"><nav class="lado" aria-label="Menu"><div class="nome">${logo()}${esc(E.marca.nome)}<small>Gestor de Escritórios</small></div><button class="bt p" data-a="novo">${ic("novo")}Novo</button>
     <div class="navs">${menu().map(k=>`<button class="nav" ${nav(k,NOMES[k])}>${ic(k)}${NOMES[k]}</button>`).join("")}</div>${proximoPrazo()}
-    <button class="quem" data-a="sair">${bola(E.eu)}<span class="peq"><b>${eu().nome}</b><br><span class="suave">Trocar de pessoa</span></span></button></nav>
+    <button class="quem" data-a="querosair">${bola(E.eu)}<span class="peq"><b>${esc(eu().nome)}</b><br><span class="suave">Sair</span></span></button></nav>
     <main class="conteudo ${subir?"entra":""}"><div class="faixa so-cel">${logo()}<span>${esc(E.marca.nome)}</span></div>${TELAS[E.tela]()}</main>
-    ${soFin()?`<nav class="barra" aria-label="Menu" style="grid-template-columns:repeat(3,1fr)"><button ${nav("financeiro","Financeiro")}>${ic("financeiro")}Financeiro</button><button class="mais" data-a="novo" aria-label="Novo"><i>${ic("novo")}</i></button><button data-a="sair">${ic("clientes")}Trocar</button></nav>`:`<nav class="barra" aria-label="Menu"><button ${nav("hoje","Hoje")}>${ic("hoje")}Hoje</button><button ${nav("tarefas","Tarefas")}>${ic("tarefas")}Tarefas</button><button class="mais" data-a="novo" aria-label="Novo"><i>${ic("novo")}</i></button><button ${nav("clientes","Clientes")}>${ic("clientes")}Clientes</button><button data-a="mais" ${NO_MAIS.includes(E.tela)?'aria-current="page"':""}>${ic("mais")}Mais</button></nav>`}</div>`;
+    ${soFin()?`<nav class="barra" aria-label="Menu" style="grid-template-columns:repeat(3,1fr)"><button ${nav("financeiro","Financeiro")}>${ic("financeiro")}Financeiro</button><button class="mais" data-a="novo" aria-label="Novo"><i>${ic("novo")}</i></button><button data-a="querosair">${ic("clientes")}Sair</button></nav>`:`<nav class="barra" aria-label="Menu"><button ${nav("hoje","Hoje")}>${ic("hoje")}Hoje</button><button ${nav("tarefas","Tarefas")}>${ic("tarefas")}Tarefas</button><button class="mais" data-a="novo" aria-label="Novo"><i>${ic("novo")}</i></button><button ${nav("clientes","Clientes")}>${ic("clientes")}Clientes</button><button data-a="mais" ${NO_MAIS.includes(E.tela)?'aria-current="page"':""}>${ic("mais")}Mais</button></nav>`}</div>`;
   if($(".dias")) $(".dias").scrollLeft=rolagem;
   if($(".navs")) $(".navs").scrollTop=rolMenu;
   if(subir) scrollTo(0,0); else deslizar(antes);
@@ -943,6 +962,10 @@ function deslizar(antes){
 
 /* janelas */
 const J=$("#janela");
+const FUNCOES = [["Advogado","adv"],["Advogada","adv"],["Recepção","rec"],["Financeiro","fin"]];
+const situacaoAcesso = p => p.off?"Desligado":p.troca?"Esperando o primeiro acesso":"Ligado";
+const gerarSenha = () => [...crypto.getRandomValues(new Uint32Array(10))].map(n=>"abcdefghjkmnpqrstuvwxyz23456789"[n%31]).join("");
+const mostrarSenha = p => janela("Senha provisória",`<dl class="ficha"><dt>Para</dt><dd>${esc(p.nome)}</dd><dt>E-mail</dt><dd>${esc(p.mail)}</dd><dt>Senha</dt><dd class="provisoria">${p.senha}</dd></dl><p class="suave" style="margin-bottom:18px">Anote agora: ela não aparece de novo. Só serve para o primeiro acesso, quando a pessoa cria a própria senha.</p><button class="bt p" data-a="fechar">Já anotei</button>`);
 function janela(t,html){ J.innerHTML=`<div class="jan"><div class="jan-topo"><h2 id="jt">${t}</h2><button class="x" data-a="fechar" aria-label="Fechar">${ic("x")}</button></div>${html}</div>`; if(!J.open) J.showModal(); }
 let relogio, desfazer;
 let ultimo;
@@ -999,7 +1022,15 @@ function confirmar(titulo,texto,sim,fn){aoConfirmar=fn;janela(titulo,`<p style="
 /* ações */
 const A = {
   entrar(d){E.eu=d.v;E.escopo=d.v==="h"?"todas":"minhas";E.tela="hoje";E.dia=null;E.donoCli="";E.deQuem=null;E.logDe="";anotar("Entrou no sistema");desenhar(true)},
-  sair(){E.eu=null;E.cliente=null;$("#aviso").hidden=true;desenhar(true)},
+  querosair(){confirmar("Sair do sistema?",`Você está como ${esc(eu().nome)}. Para voltar, será preciso digitar o e-mail e a senha.`,"Sair",()=>A.sair())},
+  versenha(d,b){const i=b.parentNode.querySelector("input"),v=i.type==="password";i.type=v?"text":"password";b.textContent=v?"Esconder":"Mostrar";b.setAttribute("aria-pressed",v);i.focus()},
+  esqueci(){janela("Esqueci a senha",'<p style="margin-bottom:18px">Peça uma senha provisória a quem administra o escritório. Ao entrar com ela, você cria uma senha nova, que só você sabe.</p><button class="bt p" data-a="fechar">Entendi</button>')},
+  preencher(d){const p=pessoa(d.v),f=$('form[data-f="login"]');f.mail.value=p.mail;f.senha.value=p.troca?"":p.senha;f.querySelector(".erro").hidden=true;f.querySelector(".bt.p").focus()},
+  acesso(d){if(!dono())return;const p=pessoa(d.v);janela(esc(p.nome),`<dl class="ficha"><dt>Função</dt><dd>${esc(p.papel)}</dd><dt>E-mail</dt><dd>${esc(p.mail)}</dd><dt>Acesso</dt><dd>${situacaoAcesso(p)}</dd></dl>${p.id===E.eu?'<p class="suave">Este é o seu acesso.</p>':`<div class="bts"><button class="bt p" data-a="provisoria" data-v="${p.id}">Gerar senha provisória</button><button class="bt" data-a="ligaracesso" data-v="${p.id}">${p.off?"Ligar acesso":"Desligar acesso"}</button></div><p class="dica" style="margin:14px 0 0">Com o acesso desligado, a pessoa não entra. As tarefas dela continuam no nome dela até você passar para alguém.</p>`}`)},
+  ligaracesso(d){const p=pessoa(d.v);if(!dono()||p.id===E.eu)return;p.off=!p.off;J.close();desenhar();avisar(p.off?"Acesso desligado":"Acesso ligado",()=>{p.off=!p.off},(p.off?"Desligou":"Ligou")+" o acesso de "+p.nome)},
+  provisoria(d){const p=pessoa(d.v);if(!dono()||p.id===E.eu)return;p.senha=gerarSenha();p.troca=true;desenhar();anotar("Gerou senha provisória para "+p.nome);mostrarSenha(p)},
+  novofunc(){if(!dono())return;janela("Novo funcionário",`<form data-f="func" novalidate>${campo("Nome",'<input name="nome" maxlength="80" autocomplete="off">')}${campo("Função",`<select name="papel">${opcoes(FUNCOES.map(x=>[x[0],x[0]]))}</select>`)}${campo("E-mail para entrar",'<input type="email" name="mail" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false">')}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Criar acesso</button></form>`)},
+  sair(){if(E.eu)anotar("Saiu do sistema");if(J.open)J.close();E.trocar=null;E.eu=null;E.cliente=null;$("#aviso").hidden=true;desenhar(true)},
   ir(d){if(J.open)J.close();E.tela=d.v;E.cliente=null;E.dia=null;E.deQuem=null;desenhar(true)},
   filtro(d){E[d.campo]=d.v;desenhar()},
   dia(d){E.dia=E.dia===d.v?null:(d.v||null);desenhar()},
@@ -1070,10 +1101,18 @@ const A = {
 };
 function enviar(form){
   const v=Object.fromEntries(new FormData(form)), k=form.dataset.f, er=m=>{const e=form.querySelector(".erro");e.textContent=m;e.hidden=false};
+  if(k==="login"){const m=v.mail.trim().toLowerCase();if(!m||!v.senha)return er("Preencha o e-mail e a senha.");
+    const p=E.equipe.find(x=>x.mail===m&&x.senha===v.senha&&!x.off);
+    if(!p){form.senha.value="";form.senha.focus();return er("Não deu para entrar. Confira o e-mail e a senha ou fale com quem administra o escritório.")}
+    if(p.troca){E.trocar=p.id;return desenhar(true)}return A.entrar({v:p.id})}
+  if(k==="novasenha"){const p=pessoa(E.trocar);if(v.s1.length<8)return er("Use pelo menos 8 caracteres.");if(v.s1===p.senha)return er("Escolha uma senha diferente da provisória.");if(v.s1!==v.s2)return er("As duas senhas estão diferentes.");
+    p.senha=v.s1;p.troca=false;E.trocar=null;return A.entrar({v:p.id})}
   if("nome" in v&&!v.nome.trim()) return er("Escreva o nome da pessoa.");
   if("t" in v&&!v.t.trim()) return er("Escreva o que precisa ser feito.");
   if("cli" in v&&!v.cli) return er("Escolha o cliente.");
   if("dt" in v&&!/^\d{4}-\d{2}-\d{2}$/.test(v.dt)) return er("Escolha uma data.");
+  if(k==="func"){if(!dono())return;const m=v.mail.trim().toLowerCase(),fn=FUNCOES.find(x=>x[0]===v.papel);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return er("Escreva um e-mail válido.");if(E.equipe.some(p=>p.mail===m))return er("Este e-mail já tem acesso.");
+    const p={id:"p"+(++seq),nome:v.nome.trim(),papel:fn[0],nivel:fn[1],mail:m,senha:gerarSenha(),troca:true};E.equipe.push(p);desenhar();anotar("Criou o acesso de "+p.nome);return mostrarSenha(p)}
   let din;
   if("desc" in v&&!v.desc.trim()) return er("Escreva do que se trata.");
   if("valor" in v){din=centavos(v.valor);if(!(din>0)) return er("Informe o valor, por exemplo 1.200,50.")}
@@ -1130,7 +1169,7 @@ function enviar(form){
   else if(k==="futura"){const f=E.futuras.find(x=>x.id===+form.dataset.id),t=criar({t:"Chamar o cliente: "+f.t.toLowerCase(),cli:f.cli,dt:v.dt,quem:v.quem});msg="Lembrete criado para "+longa(v.dt);reg="Criou lembrete: "+t.t;volta=()=>tirar(t)}
   J.close();desenhar();avisar(msg,volta,reg);
 }
-document.addEventListener("click",e=>{ if(e.target===J) return J.close(); const b=e.target.closest("[data-a]"); if(b) A[b.dataset.a](b.dataset); });
+document.addEventListener("click",e=>{ if(e.target===J) return J.close(); const b=e.target.closest("[data-a]"); if(b) A[b.dataset.a](b.dataset,b); });
 document.addEventListener("submit",e=>{e.preventDefault();enviar(e.target)});
 const limparErro=e=>{const x=e.target.closest("form")?.querySelector(".erro");if(x)x.hidden=true};
 document.addEventListener("input",limparErro);
