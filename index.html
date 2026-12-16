@@ -217,7 +217,9 @@ dialog::backdrop{background:#0d1d18a6}
 .notif b{display:block;font-size:.9375rem}
 .notif span{font-size:.875rem;overflow-wrap:anywhere}
 .passos{display:flex;gap:6px;margin-bottom:20px;font-size:.875rem;color:var(--suave)}
-.passos span{flex:1;border-top:3px solid var(--linha);padding-top:7px}
+.passos span,.passos button{flex:1;border-top:3px solid var(--linha);padding-top:7px;min-height:44px;display:block}
+.passos button{border-color:#8fb5a8;color:var(--pinho);display:flex;align-items:flex-start;gap:4px}
+.passos u{text-underline-offset:3px}
 .passos [aria-current]{border-color:var(--pinho-medio);color:var(--tinta);font-weight:650}
 .sentenca{background:var(--folha);border:1px solid var(--linha);border-radius:var(--r);padding:18px;font-family:Georgia,serif;line-height:1.65}
 .sentenca mark{background:linear-gradient(#ffdf9c,#ffdf9c) no-repeat 0/100% 100%;color:inherit;border-radius:3px;padding:1px 2px}
@@ -523,7 +525,7 @@ function calcular(c){
   return {l,v:so("v"),cor:so("cor"),jur:so("jur"),tot:so("tot")};
 }
 const nu = c => (c/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const passos = n => `<div class="passos">${["Sentença","Conferir","Resultado"].map((x,i)=>`<span ${i+1===n?'aria-current="step"':""}>${i+1}. ${x}</span>`).join("")}</div>`;
+const passos = n => `<div class="passos">${["Sentença","Conferir","Resultado"].map((x,i)=>i+1<n?`<button data-a="calcir" data-v="${i+1}" aria-label="Voltar para ${x}">${i+1}. <u>${x}</u></button>`:`<span ${i+1===n?'aria-current="step"':""}>${i+1}. ${x}</span>`).join("")}</div>`;
 
 const TELAS = {
   agenda(){
@@ -546,13 +548,13 @@ const TELAS = {
     const k=E.calc, c=k.c||CRIT;
     const alerta='<p class="texto" style="background:var(--hoje-claro)"><b>Demonstração.</b> A sentença é inventada e a conta é simplificada. Não use em processo.</p>';
     if(k.passo===1) return topo("Cálculo de sentença","Anexe a sentença, confira os critérios e receba a conta mês a mês")+passos(1)+alerta
-      +`<div class="caixa"><div class="previa">Na versão real, você anexa o PDF da sentença aqui.</div><button class="bt p" data-a="calcler">Usar a sentença de exemplo</button></div>`;
+      +`<div class="caixa"><div class="previa">${k.c?"<span><b>sentenca-exemplo.pdf</b><br>Anexada. O que você já conferiu está guardado.</span>":"Na versão real, você anexa o PDF da sentença aqui."}</div>${k.c?'<div class="bts"><button class="bt p" data-a="calcler">Continuar</button><button class="bt" data-a="calcnovo">Tirar e anexar outra</button></div>':'<button class="bt p" data-a="calcler">Usar a sentença de exemplo</button>'}</div>`;
     if(k.passo===2) return topo("Confira os critérios","O sistema sugere. Quem decide é o advogado.")+passos(2)
       +`<div class="criterios"><section class="grupo"><header><h2>Trechos encontrados</h2></header><div class="sentenca">Julgo procedente o pedido para condenar o réu a pagar à autora <b>Marlene Dutra</b> o benefício no valor de <mark>R$ 1.800,00 por mês</mark>, <mark>de março a setembro de 2026</mark>. As parcelas serão <mark>corrigidas pelo INPC</mark> desde cada vencimento, com <mark>juros pela taxa legal</mark>, contados <mark>da citação, ocorrida em maio de 2026</mark>.</div></section>
       <form data-f="calc" novalidate>${campo("Valor de cada parcela",`<input name="valor" inputmode="decimal" autocomplete="off" value="${nu(c.valor)}">`)}<div class="dupla">${campo("Primeira parcela",`<select name="ini">${opcoes(MESES.map(m=>[m,mesBr(m)]),c.ini)}</select>`)}${campo("Última parcela",`<select name="fim">${opcoes(MESES.map(m=>[m,mesBr(m)]),c.fim)}</select>`)}</div>${campo("Correção",`<select name="indice">${opcoes(Object.keys(IDX).map(x=>[x,x]),c.indice)}</select>`)}${campo("Juros",`<select name="juros">${opcoes(Object.entries(JUROS),c.juros)}</select>`)}${campo("Mês da citação",`<select name="cit">${opcoes(MESES.map(m=>[m,mesBr(m)]),c.cit)}</select>`)}
-      <label class="marcar"><input type="checkbox" name="conferi"><span>Li a sentença e conferi os critérios</span></label><div class="erro" role="alert" hidden></div><button class="bt p cheio">Calcular</button></form></div>`;
+      <label class="marcar"><input type="checkbox" name="conferi"><span>Li a sentença e conferi os critérios</span></label><div class="erro" role="alert" hidden></div><button class="bt p cheio">Calcular</button><button type="button" class="bt cheio" style="margin-top:10px" data-a="calcir" data-v="1">Voltar para a sentença</button></form></div>`;
     const r=calcular(c);
-    return topo("Resultado",esc(cliente(c.cli).nome)+", valores até "+mesBr(FIM_CONTA),'<button class="bt" data-a="calcvoltar">Mudar critérios</button>')+passos(3)+alerta
+    return topo("Resultado",esc(cliente(c.cli).nome)+", valores até "+mesBr(FIM_CONTA),'<button class="bt" data-a="calcir" data-v="2">Voltar e corrigir</button>')+passos(3)+alerta
       +`<dl class="resumo"><div><dt>Parcelas corrigidas</dt><dd class="num">${real(r.cor)}</dd></div><div><dt>Juros</dt><dd class="num">${real(r.jur)}</dd></div><div class="atraso"><dt>Total</dt><dd class="num">${real(r.tot)}</dd></div></dl>
       <div class="lista"><table class="conta num"><thead><tr><th>Mês</th><th class="larga">Parcela</th><th class="larga">Correção</th><th>Corrigida</th><th>Juros</th><th>Total</th></tr></thead><tbody>${r.l.map(x=>`<tr><td>${mesBr(x.m)}</td><td class="larga">${nu(x.v)}</td><td class="larga">× ${x.f.toFixed(6).replace(".",",")}</td><td>${nu(x.cor)}</td><td>${nu(x.jur)}</td><td>${nu(x.tot)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Soma</td><td class="larga">${nu(r.v)}</td><td class="larga"></td><td>${nu(r.cor)}</td><td>${nu(r.jur)}</td><td>${nu(r.tot)}</td></tr></tfoot></table></div>
       <p class="dica" style="margin:14px 0">Correção: ${c.indice}. Juros: ${JUROS[c.juros]}${c.juros==="zero"?"":", simples, desde "+mesBr(c.cit)+" ou da parcela, se for depois"}. Índices do Banco Central até 11/2026. Critérios conferidos por ${esc(pessoa(k.por).nome)}.</p>
@@ -756,9 +758,9 @@ const A = {
     confirmar("Desmarcar o atendimento?",`<b>${esc(a.nome)}</b><br>${longa(a.dt)}, às ${a.hora}, com ${esc(pessoa(a.quem).nome)}.<br><span class="suave">O cliente não é avisado pelo sistema.</span>`,"Sim, desmarcar",()=>{E.agenda=E.agenda.filter(x=>x!==a);J.close();desenhar();avisar("Atendimento desmarcado",()=>E.agenda.push(a))})},
   aviso(d){const a=E.avisos[E.eu],c=meuAviso();E.avisos[E.eu]={...c,[d.k]:!c[d.k]};desenhar();avisar("Avisos atualizados",()=>{E.avisos[E.eu]=a})},
   extracalc(){if(!dono())return;E.extraCalc=!E.extraCalc;desenhar();avisar("Cálculo de sentença "+(E.extraCalc?"ligado":"desligado"),()=>{E.extraCalc=!E.extraCalc})},
-  calcler(){if(!podeCalc())return;E.calc={passo:2,c:{...CRIT}};desenhar(true)},
-  calcvoltar(){E.calc.passo=2;desenhar(true)},
-  calcnovo(){E.calc={passo:1};desenhar(true)},
+  calcler(){if(!podeCalc())return;E.calc={passo:2,c:E.calc.c||{...CRIT}};desenhar(true)},
+  calcir(d){if(!podeCalc()||+d.v>=E.calc.passo)return;E.calc.passo=+d.v;desenhar(true)},
+  calcnovo(){if(!podeCalc())return;const a=E.calc;E.calc={passo:1};desenhar(true);avisar("Sentença retirada",()=>{E.calc=a})},
   nota(d){const x=E.receber.find(y=>y.id===+d.id);if(!podeFin()||x.nf!=="depois")return;
     janela("Nota fiscal",`<dl class="ficha"><dt>Cliente</dt><dd>${esc(cliente(x.cli).nome)}</dd><dt>Referente a</dt><dd>${esc(x.t)}</dd><dt>Valor</dt><dd class="num">${real(x.v)}</dd></dl><p class="dica" style="margin-top:0">O protótipo não emite a nota. Aqui você só anota a situação.</p><div class="bts"><button class="bt p" data-a="notaok" data-id="${x.id}" data-v="emitida">Já emiti a nota</button><button class="bt" data-a="notaok" data-id="${x.id}" data-v="dispensada">Dispensar</button></div>`)},
   notaok(d){const x=E.receber.find(y=>y.id===+d.id);if(!podeFin())return;x.nf=d.v;x.nfPor=E.eu;J.close();desenhar();avisar(NF[d.v],()=>{x.nf="depois";delete x.nfPor})},
@@ -848,6 +850,9 @@ document.addEventListener("click",e=>{ if(e.target===J) return J.close(); const 
 document.addEventListener("submit",e=>{e.preventDefault();enviar(e.target)});
 const limparErro=e=>{const x=e.target.closest("form")?.querySelector(".erro");if(x)x.hidden=true};
 document.addEventListener("input",limparErro);
+/* guarda cada mudança dos critérios, para voltar sem perder nada */
+document.addEventListener("input",e=>{const f=e.target.closest('form[data-f="calc"]'),n=e.target.name;if(!f||n==="conferi")return;
+  if(n!=="valor") E.calc.c[n]=e.target.value; else {const v=centavos(e.target.value);if(v>0) E.calc.c.valor=v}});
 document.addEventListener("change",e=>{ limparErro(e);if(e.target.name==="logo") lerLogo(e.target.files[0]);if(e.target.name==="avdias"||(e.target.name==="avhora"&&e.target.value)){const a=E.avisos[E.eu];E.avisos[E.eu]={...meuAviso(),...(e.target.name==="avdias"?{dias:+e.target.value}:{hora:e.target.value})};desenhar();avisar("Avisos atualizados",()=>{E.avisos[E.eu]=a})}if(e.target.name==="forma") $("#comp").hidden=!pedeArq(e.target.value) });
 document.addEventListener("input",e=>{ if(e.target.name==="dias") mostrarSugestao(); if(e.target.id==="busca"){E.busca=e.target.value;$("#resultado").innerHTML=resultado()} });
 desenhar();
