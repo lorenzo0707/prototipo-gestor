@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestor de Escritórios (protótipo)</title>
 <meta name="theme-color" content="#17384a">
@@ -424,6 +425,39 @@ h1{font-weight:600;letter-spacing:-.018em} h2{font-size:1.1875rem;letter-spacing
 .teste{margin-top:14px;border-top:1px solid var(--linha);padding-top:6px;font-size:.9375rem}.teste summary{cursor:pointer;padding:12px 0;color:var(--suave)}.porta .login .teste p{margin-bottom:12px}
 .provisoria{font:600 1.25rem/1.4 Consolas,monospace;letter-spacing:.06em;user-select:all}
 @media(min-width:900px){.porta .login{padding:48px clamp(32px,5vw,80px)}.login>*{width:100%;max-width:420px}.porta .login .atalho{align-self:flex-start}}
+
+/* Temas de cor: o padrão é o de cima; os outros só trocam cores */
+:root[data-tema=noite]{--fundo:#f3f3f1;--folha:#fff;--tinta:#0b0b0c;--suave:#55555b;--linha:#e3e3df;--pinho:#0b0b0c;--pinho-claro:#f1f8dc;--pinho-medio:#4a6400;--latao:#c6f432;--latao-hover:#d6ff5c;--sobre-latao:#0b0b0c;--destaque:#c6f432;--enfeite:#86a800;--lado:#0b0b0c;--abre:#0b0b0c;--pinho-hover:#2b2b30;--titulo:#0b0b0c;--link:#4a6400;--cab:#ececea;--cab2:#f7f7f5;--listra:#fafaf9;--borda:#d9d9d5;--sombra:0 1px 2px #0b0b0c0d,0 10px 28px #0b0b0c0d}
+:root[data-tema=marinho]{--fundo:#f4ede0;--folha:#fffcf6;--tinta:#14213d;--suave:#5a6173;--linha:#e7dcc8;--pinho:#14213d;--pinho-claro:#fde4dc;--pinho-medio:#b63f22;--latao:#ff6b4a;--latao-hover:#ff8566;--sobre-latao:#14213d;--destaque:#ff8a6e;--enfeite:#ff6b4a;--lado:#14213d;--abre:#14213d;--pinho-hover:#23365f;--titulo:#14213d;--link:#b63f22;--cab:#ede3d1;--cab2:#f8f1e5;--listra:#fbf6ed;--borda:#dccdb3;--sombra:0 1px 2px #14213d0d,0 10px 28px #14213d0d}
+:root[data-tema=floresta]{--fundo:#e8dcc4;--folha:#fbf7ee;--tinta:#1c2b22;--suave:#4e5b52;--linha:#ddd0b5;--pinho:#1f3d2b;--pinho-claro:#ede6fe;--pinho-medio:#6d3fd6;--latao:#7c3aed;--latao-hover:#8b5cf6;--sobre-latao:#fff;--destaque:#c4b1fb;--enfeite:#8b5cf6;--lado:#1f3d2b;--abre:#1f3d2b;--pinho-hover:#2d5640;--titulo:#1f3d2b;--link:#6d3fd6;--cab:#e3d6ba;--cab2:#f3ecdc;--listra:#f7f1e4;--borda:#d3c3a3;--sombra:0 1px 2px #1f3d2b0d,0 10px 28px #1f3d2b0d}
+:root[data-tema] .app .lado,:root[data-tema] .porta{background:var(--lado)}
+:root[data-tema] .lado .nav:hover,:root[data-tema] .lado .nav[aria-current=page]{background:#ffffff21}
+:root[data-tema] .lado .nav[aria-current] svg,:root[data-tema] .proximo b,:root[data-tema] .abre .regua-topo button,:root[data-tema] .resumo .atraso dd{color:var(--destaque)}
+:root[data-tema] .abre .sino b,:root[data-tema] .abre .dia .pilha i.prazo,:root[data-tema] .abre .legenda i.prazo{background:var(--destaque);color:var(--pinho)}
+:root[data-tema] .em-hoje .abre{background:var(--abre)}
+:root[data-tema] .bt.p:hover{background:var(--pinho-hover);border-color:var(--pinho-hover)}
+:root[data-tema] .lado .bt.p,:root[data-tema] .barra .mais i{color:var(--sobre-latao)}
+:root[data-tema] .lado .bt.p:hover{background:var(--latao-hover);border-color:var(--latao-hover)}
+:root[data-tema] .ep-card{border-color:var(--borda);background:var(--folha)}
+:root[data-tema] .ep-card h2{background:var(--cab2);color:var(--titulo);border-bottom-color:var(--borda)}
+:root[data-tema] .ep-card table{color:var(--tinta)}
+:root[data-tema] .ep-card th,:root[data-tema] .ep-card td{border-color:var(--linha)}
+:root[data-tema] .ep-card thead th,:root[data-tema] .troca,:root[data-tema] .carga,:root[data-tema] .numeros .mini i{background:var(--cab)}
+:root[data-tema] .ep-card tbody tr:nth-child(odd),:root[data-tema] .linha:hover{background:var(--listra)}
+:root[data-tema] .ep-card td button{color:var(--link)}
+:root[data-tema] .ep-card td button:hover{background:var(--pinho-claro)}
+:root[data-tema] .carga i,:root[data-tema] .numeros .mini i.p,:root[data-tema] .abre .dia[aria-pressed=true] .pilha i{background:var(--pinho-medio)}
+:root[data-tema] .numeros .mini i.l,:root[data-tema] .dia .pilha i.prazo,:root[data-tema] .legenda i.prazo,:root[data-tema] .abre .dia[aria-pressed=true] .pilha i.prazo{background:var(--enfeite)}
+:root[data-tema] .bt,:root[data-tema] .porta .login .bt{border-color:var(--borda)}
+:root[data-tema] .bt.p,:root[data-tema] .porta .login .bt.cheio{border-color:var(--pinho)}
+:root[data-tema] .lado .bt.p{border-color:var(--latao)}
+:root[data-tema] .campo input,:root[data-tema] .campo select,:root[data-tema] .campo textarea,:root[data-tema] .busca{border-color:var(--borda)}
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.tema{display:flex;flex-direction:column;gap:8px;min-height:44px;padding:10px;border:1px solid var(--linha);border-radius:12px;background:var(--folha)}
+.tema:hover{border-color:var(--suave)}
+.tema[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.tema .cores{display:flex;height:40px;border-radius:8px;overflow:hidden;border:1px solid #0000001f}.tema .cores i{flex:1}
+.tema b{font-weight:600;line-height:1.25}.tema small{color:var(--suave);font-size:.8125rem}
 </style>
 </head>
 <body>
@@ -505,7 +539,7 @@ const E = {
   entradas:[
     {id:1,nome:"Rosa Medeiros",area:"prev",t:"Quer saber se já pode se aposentar",canal:"WhatsApp"},
     {id:2,nome:"Carlos Vidal",area:"trab",t:"Foi demitido e não recebeu a rescisão",canal:"Recepção"}],
-  marca:{nome:"Prado Advocacia",logo:""},
+  marca:{nome:"Prado Advocacia",logo:"",tema:"padrao"},
   agenda:[
     {id:1,nome:"Rosa Medeiros",dt:HOJE,hora:"09:30",quem:"h",onde:"Escritório",t:"Primeira conversa"},
     {id:2,nome:"João Batista Reis",dt:HOJE,hora:"14:00",quem:"r",onde:"Vídeo",t:"Rever os cartões de ponto"},
@@ -551,6 +585,17 @@ const bola = (id,g="") => `<span class="pessoa ${g}" title="${esc(pessoa(id).nom
 const eu = () => pessoa(E.eu);
 const minha = t => t.quem===E.eu; /* só o responsável marca como pronto */
 const soQuem = t => "Só "+pessoa(t.quem).nome+(t.ok?" pode reabrir":" pode marcar como pronto");
+const TEMAS = {
+  padrao:{n:"Azul e dourado",s:"O de sempre",c:["#17384a","#f0f4f5","#cf9a3c"]},
+  noite:{n:"Preto e verde-limão",s:"Preto noite, branco puro, verde-limão",c:["#0b0b0c","#ffffff","#c6f432"]},
+  marinho:{n:"Azul-marinho e coral",s:"Azul-marinho, creme, coral",c:["#14213d","#f4ede0","#ff6b4a"]},
+  floresta:{n:"Verde-floresta e roxo",s:"Verde-floresta, bege areia, roxo elétrico",c:["#1f3d2b","#e8dcc4","#7c3aed"]}
+};
+function aplicarTema(){
+  const k=TEMAS[E.marca.tema]?E.marca.tema:"padrao", r=document.documentElement;
+  if(k==="padrao") delete r.dataset.tema; else r.dataset.tema=k;
+  document.querySelector('meta[name=theme-color]').content=TEMAS[k].c[0];
+}
 const logo = () => E.marca.logo?`<img class="logo" src="${esc(E.marca.logo)}" alt="Logo de ${esc(E.marca.nome)}">`:"";
 const LOGO_EXEMPLO = "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 196 84"><rect x="6" y="14" width="72" height="72" rx="10" fill="#7a2e1d"/><path d="M30 70V32h14a12 12 0 0 1 0 24H30" fill="none" stroke="#fff" stroke-width="7"/><text x="94" y="50" font-family="Georgia,serif" font-size="36" fill="#2b1a15">Prado</text><text x="95" y="78" font-family="Georgia,serif" font-size="20" fill="#7a2e1d">Advocacia</text></svg>');
 const dono = () => eu().nivel==="dono";
@@ -897,11 +942,12 @@ const TELAS = {
       <div class="bts"><label class="bt p">${E.marca.logo?"Trocar logo":"Escolher logo"}<input class="oculto" type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>${E.marca.logo?'<button class="bt" data-a="tirarlogo">Tirar logo</button>':'<button class="bt" data-a="logoexemplo">Usar um exemplo</button>'}</div>
       <p class="dica" style="margin:12px 0 16px">PNG, JPG ou WebP, até 2 MB. Fundo transparente fica melhor.</p>
       <form data-f="marca" novalidate>${campo("Nome que a equipe vê",`<input name="escritorio" maxlength="40" autocomplete="off" value="${esc(E.marca.nome)}">`)}<div class="erro" role="alert" hidden></div><button class="bt">Salvar nome</button></form></div></section>`
+    +`<section class="grupo"><header><h2>Cores do app</h2></header><div class="temas" role="group" aria-label="Cores do app">${Object.entries(TEMAS).map(([k,x])=>`<button class="tema" data-a="tema" data-v="${k}" aria-pressed="${(E.marca.tema||"padrao")===k}"><span class="cores" aria-hidden="true">${x.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${x.n}</b><small>${x.s}</small></button>`).join("")}</div><p class="dica" style="margin-top:10px">Vale para toda a equipe, no computador e no celular.</p></section>`
     +`<section class="grupo"><header><h2>Áreas do escritório</h2></header><div class="lista">${Object.entries(AREAS).map(([k,n])=>`<button class="interruptor" role="switch" aria-checked="${E.ligadas[k]}" data-a="area" data-v="${k}"><span><b>${n}</b><small class="suave peq" style="display:block">${k==="prev"?"INSS, perícias e aposentadorias futuras":"Audiências, réplicas e limite para entrar com ação"}</small></span><i></i></button>`).join("")}</div></section>
     <section class="grupo"><header><h2>Pacotes extras</h2><span>Valor em estudo</span></header><div class="lista"><button class="interruptor" role="switch" aria-checked="${E.extraCalc}" data-a="extracalc"><span><b>Cálculo de sentença</b><small class="suave peq" style="display:block">Lê a sentença, sugere os critérios e faz a conta. Para a sócia e os advogados.</small></span><i></i></button></div></section>
     <section class="grupo"><header><h2>Plano</h2><span>Valores em estudo</span></header><div class="planos">
-      <div class="plano"><b>Individual</b>A definir<span class="suave">por mês, 1 pessoa</span></div>
-      <div class="plano"><b>Equipe</b>A definir<span class="suave">por mês, até 3 pessoas</span></div>
+      <div class="plano"><b>Individual</b><strong>A definir</strong><span class="suave">por mês, 1 pessoa</span></div>
+      <div class="plano"><b>Equipe</b><strong>A definir</strong><span class="suave">por mês, até 3 pessoas</span></div>
       <div class="plano atual"><b>Escritório</b><strong>A definir</strong><span class="suave">por mês, até 10 pessoas. Plano deste exemplo.</span></div></div></section>`;
   }
 };
@@ -936,6 +982,7 @@ function telaEntrar(){
   <details class="teste"><summary>Acessos para testar o protótipo</summary><p>Toque num perfil para preencher e depois em Entrar. Isto não existe na versão real.</p><div class="bts">${ACESSOS.map(([id,n])=>`<button class="bt" data-a="preencher" data-v="${id}">${n}</button>`).join("")}</div></details>`;
 }
 function desenhar(subir){
+  aplicarTema();
   if(!E.eu){
     $("#raiz").innerHTML=`<main class="porta"><div><div class="marca-lado">${E.marca.logo?`<span class="placa">${logo()}</span>`:""}<h1>Gestor de Escritórios</h1><p>Prazos, clientes e tarefas do escritório num lugar só.</p><div class="ritmo" aria-hidden="true">${[62,28,44,80,36,18,24,70,40,100,52,30,20,58].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*45}ms"></i>`).join("")}</div></div><div class="pessoas login">${telaEntrar()}</div></div></main>`;
     return;
@@ -1050,6 +1097,7 @@ const A = {
   exemplo(){J.querySelector("[name=exemplo]").value="comprovante-exemplo.pdf";$("#comp .dica").textContent="Anexado: comprovante-exemplo.pdf"},
   logoexemplo(){trocarLogo(LOGO_EXEMPLO)},
   tirarlogo(){trocarLogo("")},
+  tema(d){if(!dono()||!TEMAS[d.v])return;const a=E.marca.tema||"padrao";if(a===d.v)return;E.marca.tema=d.v;desenhar();avisar("Cores trocadas para toda a equipe",()=>{E.marca.tema=a},"Trocou as cores do app para "+TEMAS[d.v].n.toLowerCase())},
   tagfin(d){if(!dono())return;const p=pessoa(d.v),a=!!p.fin;p.fin=!a;desenhar();avisar(p.nome+(p.fin?" agora cuida do financeiro":" não vê mais o financeiro"),()=>{p.fin=a})},
   painel(d){const v=d.v;if(v==="prazos")return janelaLista("Prazos de hoje a 7 dias",prazos7());if(v==="clientes"){A.ir({v});E.donoCli=dono()||eu().nivel==="rec"?"":"meus";E.area="";E.busca="";return desenhar(true)}
     if(v==="financeiro")E.finAba="pagos";A.ir({v})},
