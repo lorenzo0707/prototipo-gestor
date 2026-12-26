@@ -68,7 +68,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .chegou span{color:var(--pinho-medio)}
 
 .texto{background:var(--fundo);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:.9375rem}
-@media(max-width:599px){.troca.abas4{display:grid;grid-template-columns:1fr 1fr;width:100%}.troca.abas4 button{text-align:center;justify-content:center}}
+@media(max-width:599px){.troca.abas4{display:grid;grid-template-columns:1fr 1fr;width:100%}.troca.abas4 button{text-align:center;justify-content:center}.troca.abas4 button:last-child:nth-child(odd){grid-column:1/-1}}
 .lista.rola{overflow-x:auto}.conta.faixas td,.conta.faixas th{white-space:normal;vertical-align:top;padding:9px 5px}.conta.faixas td:first-child{min-width:7.5em}.conta.faixas small{color:var(--suave)}
 .veredito.cabe{background:var(--pinho-claro)}.veredito.passa{background:var(--vencido-claro);color:#7d1811}
 .sugestao{border:1px solid var(--pinho-medio);background:var(--pinho-claro);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:.9375rem}
@@ -461,6 +461,169 @@ h1{font-weight:600;letter-spacing:-.018em} h2{font-size:1.1875rem;letter-spacing
 .tema[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
 .tema .cores{display:flex;height:40px;border-radius:8px;overflow:hidden;border:1px solid #0000001f}.tema .cores i{flex:1}
 .tema b{font-weight:600;line-height:1.25}.tema small{color:var(--suave);font-size:.8125rem}
+/* == documentos == */
+.docs{margin-top:4px}
+.docs .caixa .campo{max-width:420px}
+.docs-resumo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px}
+.docs-resumo b{font-family:var(--serifa);font-size:1.75rem;font-weight:600;line-height:1.15;color:var(--pinho);white-space:nowrap}
+.docs-resumo span{color:var(--suave)}
+.docs-barra{display:flex;height:8px;border-radius:4px;background:var(--linha);overflow:hidden;margin-bottom:10px}
+.docs-barra i,.docs-legenda i{background:var(--linha)}
+.docs .conferido{background:var(--pinho)}.docs .recebido{background:var(--pinho-medio)}.docs .pedido{background:repeating-linear-gradient(135deg,var(--hoje) 0 3px,var(--hoje-claro) 3px 6px)}
+.docs-legenda{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--suave);margin-bottom:6px}
+.docs-legenda i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;border:1px solid var(--linha)}
+.docs-g{font-size:.875rem;font-weight:600;color:var(--suave);margin:16px 0 6px}
+.doc{gap:10px}
+.doc select{flex:none;width:10rem;min-height:44px;border:1px solid var(--linha);border-radius:8px;padding:6px 8px;background:var(--folha);color:var(--tinta);font-size:.875rem}
+.doc select.st-pedido{background:var(--hoje-claro);color:var(--hoje);border-color:var(--hoje);font-weight:600}
+.doc select.st-recebido{background:var(--pinho-medio);color:var(--folha);border-color:var(--pinho-medio);font-weight:600}
+.doc select.st-conferido{background:var(--pinho);color:var(--folha);border-color:var(--pinho);font-weight:600}
+.doc select option{background:var(--folha);color:var(--tinta)}
+.docs-mais{display:flex;gap:8px;align-items:flex-end;margin:16px 0 12px;max-width:560px}
+.docs-mais .campo{flex:1;min-width:0;margin:0}
+.docs-mais .bt{min-height:46px}
+@media(max-width:359px){.doc{flex-wrap:wrap}.doc .corpo{padding-bottom:4px}.doc select{width:100%;margin-bottom:12px}}
+/* == contrato == documentos do cliente: contrato, procuração e declaração */
+.doc-modelo{background:var(--hoje-claro);color:var(--tinta);border:1px solid var(--linha);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.9375rem}
+.doc-modelo b{display:block;margin-bottom:2px}
+.doc-grade{display:grid;gap:20px;align-items:start}
+.doc-grade>*{min-width:0}
+.doc-form h2{margin:0 0 12px}.doc-form .grupo{margin-bottom:6px}
+.doc-faltam{background:var(--pinho-claro);color:var(--tinta);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:.875rem}
+.doc-faltam[hidden]{display:none}
+.doc-papel{position:relative;background:var(--folha);color:var(--tinta);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);padding:30px 20px 34px;font-family:var(--serifa);font-size:.9375rem;line-height:1.6;overflow-wrap:anywhere}
+.doc-papel .doc-selo{position:absolute;top:10px;right:10px;font-family:"Schibsted Grotesk","Segoe UI",sans-serif}
+.doc-cab{text-align:center;margin-bottom:18px}
+.doc-cab .logo{height:64px;max-width:220px;margin:0 auto 6px;object-position:center}
+.doc-cab small{display:block;color:var(--suave);font-size:.8125rem}
+.doc-papel h1{font-size:1.125rem;text-align:center;letter-spacing:.02em;margin:0 0 18px;line-height:1.35}
+.doc-papel h3{font-size:.9375rem;font-weight:700;margin:16px 0 4px}
+.doc-papel p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.doc-branco{display:inline-block;min-width:7em;border-bottom:1px solid var(--tinta);height:1em;vertical-align:baseline}
+.doc-assina{display:grid;gap:34px;margin-top:40px}
+.doc-assina div{border-top:1px solid var(--tinta);padding-top:4px;text-align:center;width:100%;max-width:320px;margin:0 auto;font-size:.875rem}
+.doc-assina b,.doc-assina small{display:block}
+.doc-local{margin-top:22px!important;text-align:right!important}
+#impressao{display:none}
+@media(max-width:599px){.troca.doc-abas{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.troca.doc-abas button{white-space:normal;text-align:center;line-height:1.2;padding:6px 8px;font-size:.875rem}}
+@media(max-width:379px){.troca.doc-abas{grid-template-columns:1fr 1fr}.troca.doc-abas button:last-child{grid-column:span 2}}
+@media(min-width:600px){.doc-assina.duas{grid-template-columns:1fr 1fr}.doc-papel{padding:44px 48px 48px}}
+@media(min-width:1100px){.doc-grade{grid-template-columns:360px minmax(0,1fr)}.doc-form{position:sticky;top:20px}}
+@media print{
+  @page{size:A4;margin:18mm 20mm}
+  body{background:none}
+  body.imprimindo>*:not(#impressao){display:none!important}
+  body.imprimindo #impressao{display:block}
+  #impressao .doc-papel{border:0;box-shadow:none;border-radius:0;padding:0;font-size:12pt}
+  #impressao .doc-selo{display:none}
+  .doc-assina{break-inside:avoid}
+}
+/* == fim contrato == */
+/* == calendario == previsão do pagamento do INSS */
+.cal-dados{font-size:.875rem;color:var(--suave);margin-bottom:12px;overflow-wrap:anywhere}
+.cal-dados b{color:var(--tinta);font-weight:600}
+.cal-tres{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:14px}
+.cal-tres article{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:var(--folha);display:grid;gap:2px;min-width:0}
+.cal-tres article.prov{border:2px solid var(--pinho-medio);background:var(--pinho-claro);padding:9px 11px}
+.cal-tres small{font-size:.8125rem;color:var(--suave)}
+.cal-tres b{font-family:var(--serifa);font-size:1.375rem;font-weight:600;color:var(--pinho);line-height:1.2}
+.cal-tres span{font-size:.8125rem;color:var(--suave)}
+.cal-tres em{font-style:normal;font-size:.75rem;justify-self:start;padding:1px 7px;border-radius:5px;background:var(--fundo);color:var(--tinta)}
+.cal-tres em.v{background:var(--hoje-claro);color:var(--hoje)}
+.cal-cobrar{border-left:4px solid var(--latao);background:var(--fundo);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:12px;font-size:.9375rem}
+.cal-ano{font-size:.75rem;padding:2px 7px;border-radius:5px;background:var(--pinho-claro);color:var(--pinho);white-space:nowrap}
+.cal-tab td.cal-aqui{font-weight:700;color:var(--pinho)}
+@media(min-width:600px){.cal-tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* == fim calendario == */
+/* == rpv == */
+.rq-passos{display:flex;gap:3px;margin:7px 0 5px;max-width:180px}
+.rq-passos i{flex:1;height:5px;border-radius:3px;background:var(--linha)}
+.rq-passos i.p{background:var(--pinho-medio)}
+.rq .corpo small.rq-atraso{color:var(--vencido);font-weight:600}
+@media(max-width:599px){.rq .linha{flex-wrap:wrap}.rq .corpo{flex:1 1 100%;padding-bottom:4px}.rq .fim{order:3;width:100%;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;padding:0 0 12px}}
+.rq-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:16px}
+.rq-topo p{flex:1 1 260px}
+.chegou.rq-aviso{gap:12px;min-height:60px;padding:10px 14px;margin-bottom:12px;text-align:left}
+.rq-aviso>span:first-child{color:var(--tinta);line-height:1.35}.rq-aviso>span:last-child{flex:none;font-weight:600}
+.rq-etapas{list-style:none;margin:0 0 16px;padding:0}
+.rq-etapas li{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;position:relative}
+.rq-etapas li:before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--linha)}
+.rq-etapas li:last-child{padding-bottom:0}.rq-etapas li:last-child:before{display:none}
+.rq-etapas i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--linha);background:var(--folha);display:grid;place-items:center;color:#fff;position:relative}
+.rq-etapas li.rq-ok i{background:var(--pinho-medio);border-color:var(--pinho-medio)}
+.rq-etapas li.rq-ok:not(.atual):before{background:var(--pinho-medio)}
+.rq-etapas svg{width:13px;height:13px;stroke-width:3}
+.rq-etapas b{font-weight:500;display:block;line-height:1.3}.rq-etapas li:not(.rq-ok) b{color:var(--suave)}
+.rq-etapas .atual b{font-weight:650;color:var(--pinho)}
+.rq-etapas small{display:block;color:var(--suave);font-size:.875rem}
+.rq-h{font-size:1rem;font-weight:650;margin:4px 0 10px}
+/* == leitores == */
+.lt-demo{border:1px dashed var(--latao);background:var(--hoje-claro);color:var(--tinta);border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:.9375rem}
+.lt-tipos{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+.lt-tipos button{white-space:normal;text-align:center;line-height:1.25;padding:6px 10px;min-height:44px}
+@media(min-width:600px){.lt-tipos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lt-rot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+:root form[data-f=leitor] .lt-confira input{border-left:4px solid var(--latao)}
+form[data-f=leitor] .dupla{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}form[data-f=leitor] input{min-width:0}
+.lt-geral{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px;font-weight:600}
+.lt-rubs h3{font-size:1rem;margin:4px 0 8px}
+.lt-rub{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--linha)}
+.lt-rub .corpo{padding:0}
+.lt-cod{flex:none;min-width:2.6em;font-weight:650;color:var(--pinho-medio)}
+.lt-desc{color:var(--vencido)}
+.lt-somas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.lt-somas div{background:var(--pinho-claro);border-radius:8px;padding:8px 10px;min-width:0}
+.lt-somas dt{font-size:.8125rem;color:var(--suave)}.lt-somas dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.lt-situ{border-radius:8px;padding:10px 12px;margin-bottom:14px;background:var(--pinho-claro);color:var(--pinho);font-weight:600}
+.lt-situ.espera{background:var(--hoje-claro);color:var(--hoje)}
+.lt-ficha .caixa>.bt{margin-top:4px}
+.lt-doc{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--linha)}
+.lt-doc h3{font-size:1rem;margin-bottom:8px}.lt-doc .ficha{margin-bottom:8px}.lt-doc small{display:block}
+/* == fim leitores == */
+/* == prorrogacao == */
+.pr{background:var(--folha);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);padding:16px;margin:0 0 22px;scroll-margin-top:24px;min-width:0}
+.pr>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.pr .ficha{margin-bottom:14px}
+.pr-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:.8125rem}
+.pr-etapas li{padding:3px 9px;border-radius:6px;border:1px solid var(--linha);color:var(--suave)}
+.pr-etapas li.feito{background:var(--fundo)}
+.pr-etapas li[aria-current]{background:var(--pinho);border-color:var(--pinho);color:var(--folha);font-weight:650}
+.pr-nota{font-size:.875rem;color:var(--suave);margin:0 0 12px}
+.pr-nota.forte{color:var(--hoje);font-weight:600}
+.pr-hist{margin-top:14px;border-top:1px solid var(--linha);padding-top:10px}
+.pr-hist h3{font-size:.9375rem;margin:0 0 6px}
+.pr-hist p{font-size:.875rem;padding:5px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}
+.pr-hist p:last-child{border-bottom:0}
+.selo.pr-pode,.selo.pr-passou{background:var(--hoje-claro);color:var(--hoje)}
+.selo.pr-cessado{background:var(--vencido-claro);color:var(--vencido)}
+.recados .pr-rec b,.recados .pr-rec small{display:block}.recados .pr-rec small{font-size:.875rem;font-weight:400}
+.recados .chegou.pr-rec small{color:var(--suave)}
+/* == fim prorrogacao == */
+/* == honorarios == */
+.hon{margin-top:20px}
+.hon>header{flex-wrap:wrap}
+.hon-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:10px;margin:0 0 12px}
+.hon-tot div{background:var(--pinho-claro);color:var(--tinta);border-radius:var(--r);padding:10px 14px;min-width:0}
+.hon-tot dt{font-size:.8125rem;color:var(--suave)}
+.hon-tot dd{margin:2px 0 0;font-family:var(--serifa);font-size:1.25rem;overflow-wrap:anywhere}
+.hon-tot .falta dd{color:var(--pinho-medio)}
+.hon-notas{margin:0 0 12px;padding:0;list-style:none;font-size:.875rem;color:var(--suave);display:grid;gap:3px}
+.hon .lista{margin-bottom:12px}
+.hon .linha small,.hon-conta small{overflow-wrap:anywhere}
+.hon-bts .bt,.hon-poe .bt{white-space:normal;text-align:center;line-height:1.2;padding:6px 16px}
+.hon-poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:8px;margin-bottom:16px}
+.hon-parte{border:1px solid var(--linha);border-radius:var(--r);background:var(--folha);padding:12px 12px 0;margin-bottom:12px;min-width:0}
+.hon-parte>header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.hon-parte>header b{font-size:.9375rem;min-width:0;overflow-wrap:anywhere}
+.hon-parte>header button{min-height:44px;padding:0 10px;color:var(--vencido);font-size:.875rem;text-decoration:underline;flex:none}
+.hon-parte .dupla>*{min-width:0}
+.hon-parte div.campo{display:grid;gap:5px;font-size:.875rem;font-weight:600;margin-bottom:14px}
+.hon-fixo{display:flex;align-items:center;min-height:46px;font-size:1rem;color:var(--suave);font-weight:400}
+.hon-conta{border:1px solid var(--pinho-medio);background:var(--pinho-claro);color:var(--tinta);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:.9375rem}
+.hon-conta p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px}
+.hon-conta p span:last-child{text-align:right;white-space:nowrap}
+.hon-conta p.pend span:last-child{white-space:normal;color:var(--suave);font-size:.875rem}
+.hon-conta .soma{border-top:1px solid var(--linha);padding-top:8px;margin:8px 0 0;font-weight:650}
 </style>
 </head>
 <body>
@@ -580,6 +743,93 @@ const E = {
     {id:4,cli:6,t:"Aposentadoria por idade",d:iso(daqui(820)),area:"prev",nota:"Conferir o CNIS seis meses antes"}]
 };
 let seq = 100;
+
+/* == calendario == previsão do pagamento do INSS pelo calendário anual.
+   Mês do benefício > dia em que o INSS paga, conforme o final do NB (último número antes do dígito)
+   e a faixa da renda: até 1 salário mínimo, um dia por final (0 a 9); acima, finais 1 e 6, 2 e 7... juntos (0 e 5 no mesmo dia). */
+const CAL_ANO = 2026;
+const CAL = {
+  "2026-01":{minimo:["2026-02-06","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05"],acima:["2026-02-06","2026-02-02","2026-02-03","2026-02-04","2026-02-05"]},
+  "2026-02":{minimo:["2026-03-06","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05"],acima:["2026-03-06","2026-03-02","2026-03-03","2026-03-04","2026-03-05"]},
+  "2026-03":{minimo:["2026-04-08","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-06","2026-04-07"],acima:["2026-04-08","2026-04-01","2026-04-02","2026-04-06","2026-04-07"]},
+  "2026-04":{minimo:["2026-05-08","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-05","2026-05-06","2026-05-07"],acima:["2026-05-08","2026-05-04","2026-05-05","2026-05-06","2026-05-07"]},
+  "2026-05":{minimo:["2026-06-08","2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-05"],acima:["2026-06-08","2026-06-01","2026-06-02","2026-06-03","2026-06-05"]},
+  "2026-06":{minimo:["2026-07-07","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06"],acima:["2026-07-07","2026-07-01","2026-07-02","2026-07-03","2026-07-06"]},
+  "2026-07":{minimo:["2026-08-07","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06"],acima:["2026-08-07","2026-08-03","2026-08-04","2026-08-05","2026-08-06"]},
+  "2026-08":{minimo:["2026-09-08","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04"],acima:["2026-09-08","2026-09-01","2026-09-02","2026-09-03","2026-09-04"]},
+  "2026-09":{minimo:["2026-10-07","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06"],acima:["2026-10-07","2026-10-01","2026-10-02","2026-10-05","2026-10-06"]},
+  "2026-10":{minimo:["2026-11-09","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-03","2026-11-04","2026-11-05","2026-11-06"],acima:["2026-11-09","2026-11-03","2026-11-04","2026-11-05","2026-11-06"]},
+  "2026-11":{minimo:["2026-12-07","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04"],acima:["2026-12-07","2026-12-01","2026-12-02","2026-12-03","2026-12-04"]},
+  "2026-12":{minimo:["2027-01-08","2026-12-22","2026-12-23","2026-12-28","2026-12-29","2026-12-30","2027-01-04","2027-01-05","2027-01-06","2027-01-07"],acima:["2027-01-08","2027-01-04","2027-01-05","2027-01-06","2027-01-07"]}};
+/* cliente de exemplo com benefício já implantado (inventado), para a previsão fazer sentido na demonstração */
+E.clientes.push({id:8,nome:"Neusa Carvalho",area:"prev",caso:"Aposentadoria por idade",fase:"Benefício implantado",quem:"c"});
+/* dados do benefício de cada cliente (inventados). mr: renda mensal em centavos; impl: data da implantação; rec: valor a receber ligado (opcional) */
+E.inss = {8:{nb:"000.111.223-0",mr:162100,impl:"2026-10-25"}};
+const calNum = nb => String(nb||"").replace(/\D/g,"");
+const calFinal = nb => {const d=calNum(nb);return d.length===10?+d[8]:null};
+const calNB = d => d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6,9)+"-"+d[9];
+const CAL_FAIXA = {minimo:"até 1 salário mínimo",acima:"acima de 1 salário mínimo"};
+const calFaixa = i => i&&i.mr>0?(i.mr<=SM?"minimo":"acima"):i&&CAL_FAIXA[i.faixa]?i.faixa:null; /* sem renda, vale a faixa informada */
+function calPaga(i,mes){const t=CAL[mes],f=calFinal(i.nb);if(!t||f===null||!calFaixa(i))return null;const b=calFaixa(i),d=t[b][b==="minimo"?f:f%5];return d?{d,mes,f,b}:null}
+const calProximo = (i,desde) => Object.keys(CAL).sort().map(m=>calPaga(i,m)).find(x=>x&&x.d>=desde)||null;
+/* como no sistema real: possível = folha do mês da implantação; provável = 15 dias depois; segura = a folha seguinte à provável */
+function calPrever(i){
+  if(!i||calFinal(i.nb)===null||!calFaixa(i)||!i.impl) return null;
+  const mesmo=calPaga(i,i.impl.slice(0,7)), pos=mesmo&&mesmo.d>=i.impl?mesmo:calProximo(i,i.impl);
+  const prov=calProximo(i,somar(i.impl,15)), seg=prov?calProximo(i,somar(prov.d,1)):null;
+  return {pos,prov,seg,f:calFinal(i.nb),b:calFaixa(i),ok:!!CAL[i.impl.slice(0,7)]};
+}
+const calFora = "Fora do calendário de "+CAL_ANO, calFalta = "Depende do calendário de "+(CAL_ANO+1); /* ok: implantação dentro de CAL_ANO, só falta o ano seguinte */
+const calStatus = d => {const f=faltam(d);return `<em class="${f>=0&&f<=7?"v":""}">${f===0?"Hoje":f<0?"Já passou":espera(d)}</em>`};
+const calPode = c => !!c&&(dono()||c.quem===E.eu);
+const calVeRenda = () => podeFin(); /* quem não cuida do financeiro não vê nenhum valor */
+function calCobrar(p){
+  if(!p||!p.prov) return `<b>Quando cobrar:</b> ainda sem data. ${p&&(p.pos||p.ok)?"O calendário de "+(CAL_ANO+1)+" ainda não foi cadastrado.":"Confira a data da implantação."}`;
+  return `<b>Quando cobrar:</b> a partir de <span class="num">${longa(p.prov.d)}</span>, a data mais provável.${p.seg?` Se o pagamento não cair, cobre a partir de <span class="num">${longa(p.seg.d)}</span>.`:` A data mais segura depende do calendário de ${CAL_ANO+1}, ainda não cadastrado.`} Antes, confira o extrato de pagamento.`;
+}
+function calTres(p){
+  const card=(x,nome,s,cl="")=>`<article class="${cl}"><small>${nome}</small><b class="num">${x?longa(x.d):"Sem data"}</b><span>${x?s:p.ok?calFalta:calFora}</span>${x?calStatus(x.d):""}</article>`;
+  return `<div class="cal-tres">${card(p.pos,"Primeira data possível","Se entrar na folha do mês da implantação")}${card(p.prov,"Data mais provável","Folha depois de 15 dias da implantação","prov")}${card(p.seg,"Data mais segura","Folha seguinte, se perder a provável")}</div>`;
+}
+function fichaInss(c){
+  if(!c||c.area!=="prev"||!areaOk("prev")) return "";
+  const i=E.inss[c.id], p=calPrever(i), cab=`<header><h2>Pagamento do INSS</h2><span class="cal-ano">Calendário de ${CAL_ANO}</span></header>`;
+  const bts=`<div class="bts">${i?`<button class="bt" data-a="calver" data-id="${c.id}">Ver o calendário de ${CAL_ANO}</button>`:""}${calPode(c)?`<button class="bt ${i?"":"p"}" data-a="caldados" data-id="${c.id}">${i?"Mudar NB e renda":"Informar NB e renda"}</button>`:""}</div>`;
+  if(!i) return `<section class="grupo cal" style="margin-top:20px">${cab}<div class="caixa"><p class="cal-dados">Sem NB cadastrado. Com o NB, a renda e a data da implantação, o sistema prevê quando o INSS paga.</p>${bts}</div></section>`;
+  return `<section class="grupo cal" style="margin-top:20px">${cab}<div class="caixa"><p class="cal-dados">NB <b class="num">${esc(i.nb)}</b> · final <b>${calFinal(i.nb)}</b> · ${calVeRenda()&&i.mr>0?`renda de <b class="num">${real(i.mr)}</b>, `:""}${CAL_FAIXA[calFaixa(i)]} · implantado em <b class="num">${longa(i.impl)}</b></p>`
+    +calTres(p)+(podeFin()?`<p class="cal-cobrar">${calCobrar(p)}</p>`:"")
+    +`<p class="dica" style="margin:0 0 12px">Previsão pelo calendário de pagamentos do INSS de ${CAL_ANO}. A data certa só aparece no extrato de pagamento.</p>${bts}</div></section>`;
+}
+function quandoCobrar(){
+  if(!podeFin()||!areaOk("prev")) return "";
+  const l=E.clientes.filter(c=>c.area==="prev"&&E.inss[c.id]).map(c=>({c,i:E.inss[c.id],p:calPrever(E.inss[c.id])}));
+  if(!l.length) return "";
+  return `<section class="grupo cal" style="margin-top:20px"><header><h2>Quando cobrar</h2><span class="cal-ano">Calendário do INSS de ${CAL_ANO}</span></header><div class="lista">${l.map(({c,i,p})=>{const x=abertos().find(y=>y.id===i.rec);
+    return `<div class="linha com-folga"><span class="corpo"><b>${esc(c.nome)}</b>${x?`<small>${esc(x.t)}, <span class="num">${real(x.v)}</span></small>`:""}<small>Final ${calFinal(i.nb)}, ${CAL_FAIXA[calFaixa(i)]}</small></span><span class="fim"><span class="quando num">${p.prov?"A partir de "+longa(p.prov.d):"Sem data"}</span><span class="quando num">${p.seg?"Segura: "+longa(p.seg.d):p.prov?"Segura: "+calFalta.toLowerCase():p.ok?calFalta:""}</span></span></div>`}).join("")}</div><p class="dica" style="margin-top:10px">Pela data mais provável de o cliente receber do INSS. Só entram clientes com NB cadastrado. Confira o extrato de pagamento antes de cobrar.</p></section>`;
+}
+function calJanelaDados(c){
+  const i=E.inss[c.id]||{nb:"",faixa:"minimo",impl:HOJE}, fin=podeFin(); /* sem acesso ao financeiro, escolhe só a faixa */
+  const renda=fin?campo("Renda mensal",`<input name="valor" inputmode="decimal" autocomplete="off" value="${i.mr>0?nu(i.mr):""}" placeholder="0,00">`):campo("Renda mensal",`<select name="faixa">${opcoes(Object.entries(CAL_FAIXA).map(([k,n])=>[k,n.replace(/^./,x=>x.toUpperCase())]),calFaixa(i))}</select>`);
+  janela("Benefício de "+esc(c.nome),`<form data-f="inss" data-id="${c.id}" novalidate>${campo("Número do benefício (NB)",`<input name="nb" inputmode="numeric" autocomplete="off" placeholder="000.000.000-0" value="${esc(i.nb)}">`)}<p class="dica">O final é o último número antes do traço.</p>${renda}${campo("Implantado em",`<input type="date" name="dt" value="${i.impl}">`)}${fin?`<p class="dica">Até ${real(SM)} entra na faixa de 1 salário mínimo.</p>`:""}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Salvar e prever</button></form>`);
+}
+function calSalvar(form,v,din,er){
+  const c=cliente(+form.dataset.id);if(!calPode(c)||c.area!=="prev") return;
+  const d=calNum(v.nb);if(d.length!==10) return er("O NB tem 10 números, por exemplo 000.000.000-0.");
+  if(!CAL[v.dt.slice(0,7)]) return er("Use uma data de "+CAL_ANO+". O calendário de outros anos ainda não foi cadastrado.");
+  const a=E.inss[c.id], n={...(a||{}),nb:calNB(d),impl:v.dt};
+  if(podeFin()){if(!(din>0)) return er("Informe o valor, por exemplo 1.200,50.");n.mr=din;delete n.faixa}
+  else{if(!CAL_FAIXA[v.faixa]) return er("Escolha a faixa da renda.");if(calFaixa(a)!==v.faixa)delete n.mr;n.faixa=v.faixa}
+  E.inss[c.id]=n;
+  J.close();desenhar();avisar("Previsão do INSS atualizada",()=>{if(a)E.inss[c.id]=a;else delete E.inss[c.id]},"Mudou os dados do benefício de "+c.nome);
+}
+function calJanelaVer(c){
+  const i=E.inss[c.id];if(!i) return;const p=calPrever(i), marca=[p.pos,p.prov,p.seg].filter(Boolean).map(x=>x.d);
+  janela("Calendário do INSS de "+CAL_ANO,`<p class="cal-dados">${esc(c.nome)} · final <b>${calFinal(i.nb)}</b> · ${CAL_FAIXA[calFaixa(i)]}</p><div class="lista"><table class="conta num cal-tab"><thead><tr><th>Mês do benefício</th><th>O INSS paga em</th></tr></thead><tbody>${Object.keys(CAL).sort().map(m=>{const x=calPaga(i,m);return `<tr><td>${mesBr(m)}</td><td class="${x&&marca.includes(x.d)?"cal-aqui":""}">${x?longa(x.d):"-"}</td></tr>`}).join("")}</tbody></table></div><p class="dica" style="margin-top:10px">Em destaque, as datas da previsão. Tabela do calendário de pagamentos do INSS de ${CAL_ANO}.</p>`);
+}
+const A_CAL = { /* entram em A logo depois de A */
+  calver(d){const c=cliente(+d.id);if(c&&E.inss[c.id])calJanelaVer(c)},
+  caldados(d){const c=cliente(+d.id);if(calPode(c)&&c.area==="prev")calJanelaDados(c)}};
+/* == fim calendario == */
 
 /* ajudas */
 const pessoa = id => E.equipe.find(p=>p.id===id) || {nome:"Sem responsável",papel:""};
@@ -775,9 +1025,19 @@ const FAIXAS = [[0,200,10,20],[200,2000,8,10],[2000,20000,5,8],[20000,100000,3,5
 /* CPC, art. 292, §§ 1º e 2º: vencidas corrigidas + 12 vincendas. Lei 10.259/2001, art. 3º: teto do Juizado */
 function valorCausa(c){
   const ven=calcular({valor:c.valor,ini:c.ini,fim:MESES[MESES.length-1],indice:"INPC",juros:"zero",cit:c.ini});
-  const vin=12*c.valor, tot=ven.cor+vin;
-  return {n:ven.l.length,ven:ven.cor,vin,tot,jef:tot<=TETO_JEF&&vin<=TETO_JEF};
+  const vin=12*c.valor, d=decimoCausa(c,ven.l.length), tot=ven.cor+vin+d.ven13+d.vin13;
+  return {n:ven.l.length,ven:ven.cor,vin,...d,tot,jef:tot<=TETO_JEF&&vin+d.vin13<=TETO_JEF};
 }
+/* == decimo == */
+/* Lei 8.213/1991, art. 40: o 13º (abono anual) é proporcional aos meses do ano, pela renda de dezembro.
+   Vencidas: n/12 de um benefício, sem correção (o 13º se paga em dezembro). Vincendas: 12 meses dão um 13º inteiro.
+   O BPC não tem 13º (Decreto 6.214/2007, art. 22): por isso dá para desligar. */
+const comDecimo = c => c.d13!==false;
+const decimoCausa = (c,n) => comDecimo(c)?{d13:true,ven13:Math.round(c.valor*n/12),vin13:c.valor}:{d13:false,ven13:0,vin13:0};
+const marcaDecimo = c => `<label class="marcar"><input type="checkbox" name="d13"${comDecimo(c)?" checked":""}><span>Somar o 13º (abono anual)<small class="suave peq" style="display:block">Desligue para o BPC, que não tem 13º.</small></span></label>`;
+const contaDecimo = r => r.d13?`<p class="dica">Como a conta foi feita: ${plural(r.n,"parcela vencida","parcelas vencidas")} ${real(r.ven)} + 13º proporcional (${r.n}/12) ${real(r.ven13)}. Vincendas: 12 parcelas ${real(r.vin)} + 13º ${real(r.vin13)} = ${real(r.vin+r.vin13)}.</p>`:`<p class="dica">Sem 13º. Use assim só para benefício que não tem abono anual, como o BPC.</p>`;
+const vinPassa = r => r.vin+r.vin13>TETO_JEF?" Só as 12 vincendas"+(r.d13?", com o 13º,":"")+" já passam do limite.":"";
+/* == fim decimo == */
 /* CPC, art. 85, §§ 3º e 5º: cada faixa só sobre a parte da base que cai nela */
 function honorarios(base){
   const l=FAIXAS.map(([a,b,mi,ma])=>{const parte=Math.max(0,Math.min(base,b*SM)-a*SM);return {a,b,mi,ma,parte,vmi:Math.round(parte*mi/100),vma:Math.round(parte*ma/100)}}).filter(x=>x.parte>0);
@@ -790,10 +1050,10 @@ function outroCalculo(){
   const meses=sel=>opcoes(MESES.map(m=>[m,mesBr(m)]),sel);
   const fim=h=>`<div class="erro" role="alert" hidden></div><button class="bt p cheio">Calcular</button></form></div>`;
   if(a==="causa"){const c=x||{valor:180000,ini:"2026-01"},r=x&&valorCausa(x);
-    return cab+aviso+`<div class="caixa" style="margin-bottom:20px"><form data-f="vcausa" novalidate>${campo("Valor mensal do benefício",`<input name="valor" inputmode="decimal" autocomplete="off" value="${nu(c.valor)}">`)}${campo("Devido desde (DER ou DIB)",`<select name="ini">${meses(c.ini)}</select>`)}<p class="dica" style="margin:0 0 14px">A ação entra em ${mesBr(FIM_CONTA)}.</p>`+fim()
-    +(r?`<dl class="resumo"><div><dt>${plural(r.n,"parcela vencida","parcelas vencidas")}, corrigidas</dt><dd class="num">${real(r.ven)}</dd></div><div><dt>12 parcelas vincendas</dt><dd class="num">${real(r.vin)}</dd></div><div class="atraso"><dt>Valor da causa</dt><dd class="num">${real(r.tot)}</dd></div></dl>
-      <p class="texto veredito ${r.jef?"cabe":"passa"}"><b>${r.jef?"Cabe no Juizado Especial Federal.":"Passa do limite do Juizado Especial Federal."}</b> O limite é de 60 salários mínimos: ${real(TETO_JEF)}.${r.jef?"":" A ação vai para a Vara Federal, ou o cliente renuncia ao que passar do limite."}</p>
-      <p class="dica">Vencidas corrigidas pelo INPC até ${mesBr(MESES[MESES.length-1])}, sem juros. Vincendas: 12 parcelas (CPC, art. 292, §§ 1º e 2º). Limite: Lei 10.259/2001, art. 3º, com o salário mínimo de ${real(SM)}. Na versão real, a conta também soma o 13º e aplica os reajustes do INSS.</p>`:"");}
+    return cab+aviso+`<div class="caixa" style="margin-bottom:20px"><form data-f="vcausa" novalidate>${campo("Valor mensal do benefício",`<input name="valor" inputmode="decimal" autocomplete="off" value="${nu(c.valor)}">`)}${campo("Devido desde (DER ou DIB)",`<select name="ini">${meses(c.ini)}</select>`)}${marcaDecimo(c)}<p class="dica" style="margin:0 0 14px">A ação entra em ${mesBr(FIM_CONTA)}.</p>`+fim()
+    +(r?`<dl class="resumo"><div><dt>${plural(r.n,"parcela vencida","parcelas vencidas")}, ${r.n===1?"corrigida":"corrigidas"}${r.d13?", e 13º":""}</dt><dd class="num">${real(r.ven+r.ven13)}</dd></div><div><dt>12 parcelas vincendas${r.d13?" e 13º":""}</dt><dd class="num">${real(r.vin+r.vin13)}</dd></div><div class="atraso"><dt>Valor da causa</dt><dd class="num">${real(r.tot)}</dd></div></dl>
+      <p class="texto veredito ${r.jef?"cabe":"passa"}"><b>${r.jef?"Cabe no Juizado Especial Federal.":"Passa do limite do Juizado Especial Federal."}</b> O limite é de 60 salários mínimos: ${real(TETO_JEF)}.${vinPassa(r)}${r.jef?"":" A ação vai para a Vara Federal, ou o cliente renuncia ao que passar do limite."}</p>${contaDecimo(r)}
+      <p class="dica">Vencidas corrigidas pelo INPC até ${mesBr(MESES[MESES.length-1])}, sem juros. Vincendas: 12 parcelas (CPC, art. 292, §§ 1º e 2º). 13º: Lei 8.213/1991, art. 40. Limite: Lei 10.259/2001, art. 3º, com o salário mínimo de ${real(SM)}. Na versão real, a conta também aplica os reajustes do INSS.</p>`:"");}
   if(a==="atualiza"){const c=x||{valor:500000,mes:"2026-01",indice:"IPCA",juros:"legal",cit:"2026-03"},r=x&&calcular({valor:x.valor,ini:x.mes,fim:x.mes,indice:x.indice,juros:x.juros,cit:x.cit});
     return cab+aviso+`<div class="caixa" style="margin-bottom:20px"><form data-f="atualiza" novalidate>${campo("Valor",`<input name="valor" inputmode="decimal" autocomplete="off" value="${nu(c.valor)}">`)}${campo("Mês do valor",`<select name="mes">${meses(c.mes)}</select>`)}<div class="dupla">${campo("Correção",`<select name="indice">${opcoes(Object.keys(IDX).map(i=>[i,i]),c.indice)}</select>`)}${campo("Juros",`<select name="juros">${opcoes(Object.entries(JUROS),c.juros)}</select>`)}</div>${campo("Juros desde",`<select name="cit">${meses(c.cit)}</select>`)}`+fim()
     +(r?`<dl class="resumo"><div><dt>Corrigido</dt><dd class="num">${real(r.cor)}</dd></div><div><dt>Juros</dt><dd class="num">${real(r.jur)}</dd></div><div class="atraso"><dt>Total</dt><dd class="num">${real(r.tot)}</dd></div></dl>
@@ -915,11 +1175,15 @@ const TELAS = {
     let corpo;
     if(E.finAba==="receber") corpo=(grupoFin("Atrasados",at,1)+grupoFin("Vence hoje",ab.filter(x=>x.dt===HOJE),1)+grupoFin("Depois",ab.filter(x=>faltam(x.dt)>0),1))||vazio("Nada a receber","Toque em Novo para cadastrar um valor.");
     else if(E.finAba==="pagos") corpo=(grupoFin("Notas fiscais para emitir",nt,"nota")+grupoFin("Recebidos",pg.filter(x=>x.nf!=="depois")))||vazio("Nenhum pagamento ainda","Os pagamentos registrados aparecem aqui.");
+    else if(E.finAba==="rpv") corpo=rpvLista(); /* == rpv == */
+    else if(E.finAba==="contratos") corpo=telaContratos();
     else corpo=grupoFin("Pagas pelo escritório",ds)||vazio("Nenhuma despesa","Cadastre as custas que o escritório pagou por um cliente.");
     return topo("Financeiro","Honorários e despesas dos casos",soFin()?`<button class="so-cel" data-a="querosair" aria-label="Sair">${bola(E.eu,"g")}</button>`:"")
       +`<dl class="resumo"><div><dt>Recebido neste mês</dt><dd class="num">${real(somaV(mes))}</dd></div><div><dt>A receber</dt><dd class="num">${real(somaV(ab))}</dd></div><div class="atraso"><dt>Desse total, atrasado</dt><dd class="num">${real(somaV(at))}</dd></div></dl>`
       +(nt.length&&E.finAba!=="pagos"?`<button class="chegou" data-a="filtro" data-campo="finAba" data-v="pagos">${plural(nt.length,"nota fiscal para emitir","notas fiscais para emitir")}<span>Ver</span></button>`:"")
-      +troca("finAba",[["receber","A receber"],["pagos","Recebidos"],["despesas","Despesas"]])+corpo;
+      +rpvRecado() /* == rpv == */
+      +troca("finAba",[["receber","A receber"],["pagos","Recebidos"],["despesas","Despesas"],["rpv","RPV e precatório"],["contratos","Contratos"]]).replace('class="troca"','class="troca abas4"')+corpo
+      +(E.finAba==="receber"?quandoCobrar():""); /* == calendario == */
   },
   tribunais(){
     if(eu().nivel==="rec") return vazio("Área dos advogados","A recepção não vê publicações dos tribunais.");
@@ -954,6 +1218,7 @@ const TELAS = {
       +(np?`<button class="chegou" data-a="ir" data-v="tribunais"><span class="bola-ic">${ic("tribunais")}</span><span class="meio">${plural(np,"publicação nova dos tribunais","publicações novas dos tribunais")}</span><span>Conferir</span></button>`:"")
       +(dono()&&novos?`<button class="chegou so-cel" data-a="chegaram"><span class="bola-ic">${ic("clientes")}</span><span class="meio">${plural(novos,"serviço chegou","serviços chegaram")}</span><span>Distribuir</span></button>`:"")
       +(dono()&&backupAtrasado()?`<button class="chegou" data-a="backup"><span class="bola-ic">${ic("seguranca")}</span><span class="meio">${diasBackup()===null?"Nenhum backup feito ainda":"Último backup há "+plural(diasBackup(),"dia","dias")}</span><span>Fazer agora</span></button>`:"")
+      +prorrogaRecados()
       +`</div><div class="colunas duas"><section class="cartao"><header><h2>${E.dia?"Dia escolhido":"Fila de trabalho"}</h2><span class="suave peq">${E.escopo==="todas"?"Do escritório":"Minha fila"}</span></header>${!E.dia?painelPendencias(ab):""}${corpo}</section><aside><section class="grupo painel ${ag.length?"":"so-pc"}"><header><h2>Atendimentos de hoje</h2></header>${ag.length?listaAgenda(ag):vazio("Ninguém marcado","Os atendimentos do dia aparecem aqui.")}</section>${entradas()}${equipe.length?`<section class="grupo"><header><h2>Pendências por pessoa</h2></header><div class="lista">${equipe.map(x=>`<div class="linha com-folga">${bola(x.p.id)}<button class="corpo" style="padding-left:10px" data-a="de" data-v="${x.p.id}"><span style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.p.nome)}</b><span class="quando num">${plural(x.n,"aberta","abertas")}</span></span><span class="carga" aria-hidden="true"><i class="v" style="width:${x.v/maxEq*100}%"></i><i style="width:${(x.n-x.v)/maxEq*100}%"></i></span>${x.v?`<small style="color:var(--vencido)">${plural(x.v,"vencida","vencidas")}</small>`:""}</button></div>`).join("")}</div></section>`:""}${f.length?`<section class="grupo"><header><h2>Datas futuras chegando</h2></header>${listaFuturas(f)}</section>`:""}</aside></div>`;
   },
   tarefas(){
@@ -974,6 +1239,7 @@ const TELAS = {
   futuras(){
     const l=futuras();
     return topo("Datas futuras","Casos que precisam esperar. O aplicativo avisa antes de chegar a hora.")
+      +prorrogaFuturas()
       +areasLigadas().map(([k,n])=>{const x=l.filter(f=>f.area===k);return x.length?`<section class="grupo"><header><h2>${k==="prev"?"Aposentadorias":"Limites para entrar com ação"}</h2><span>${n}</span></header>${listaFuturas(x)}</section>`:""}).join("")
       +(l.length?"":vazio("Nenhuma data futura","Elas aparecem conforme as áreas ligadas."));
   },
@@ -1005,10 +1271,16 @@ function resultado(){
 function fichaCliente(c){
   const l=E.tarefas.filter(t=>t.cli===c.id).sort(ordem), f=futuras().filter(x=>x.cli===c.id), pb=pubs().filter(p=>p.cli===c.id);
   return `<button class="bt" data-a="ir" data-v="clientes" style="margin-bottom:18px">Voltar aos clientes</button>`
-  +topo(esc(c.nome),esc(c.caso))
+  +topo(esc(c.nome),esc(c.caso),docBotao(c))
   +`<dl class="ficha"><dt>Área</dt><dd>${AREAS[c.area]}</dd><dt>Situação</dt><dd>${esc(c.fase)}</dd><dt>Responsável</dt><dd>${esc(pessoa(c.quem).nome)}</dd></dl>`
+  +docsCliente(c)
+  +leitoresFicha(c)
+  +prorrogaFicha(c)
   +grupo("Para fazer",l.filter(t=>!t.ok))+grupo("Concluídas",l.filter(t=>t.ok))+(l.length?"":vazio("Nenhuma tarefa","Cadastre a próxima providência deste caso."))
   +grupoFin("Valores a receber",abertos().filter(x=>x.cli===c.id),1)
+  +fichaInss(c) /* == calendario == */
+  +rpvFicha(c) /* == rpv == */
+  +(podeFin()?blocoHon(c):"")
   +(pb.length?`<section class="grupo" style="margin-top:20px"><header><h2>Publicações dos tribunais</h2></header>${listaPubs(pb)}</section>`:"")
   +(f.length?`<section class="grupo" style="margin-top:20px"><header><h2>Datas futuras</h2></header>${listaFuturas(f)}</section>`:"")
   +`<button class="bt p" style="margin-top:16px" data-a="novo" data-cli="${c.id}">Nova tarefa para este cliente</button>`;
@@ -1193,8 +1465,114 @@ const A = {
   futura(d){const f=E.futuras.find(x=>x.id===+d.id),a=faltam(f.d)>60?iso(new Date(data(f.d)-30*864e5)):util(1);
     janela(esc(cliente(f.cli).nome),`<dl class="ficha"><dt>Data futura</dt><dd>${esc(f.t)}</dd><dt>Quando</dt><dd>${longa(f.d)}</dd><dt>Observação</dt><dd>${esc(f.nota)}</dd></dl><form data-f="futura" data-id="${f.id}" novalidate>${campo("Lembrar de chamar o cliente em",`<input type="date" name="dt" value="${a}">`)}${campo("Quem chama",`<select name="quem">${opcoes(gente(),cliente(f.cli).quem)}</select>`)}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Criar lembrete</button></form>`)}
 };
+Object.assign(A,A_CAL); /* == calendario == */
+/* == rpv == */
+/* RPV e precatório: as etapas de cada requisição, com data e valor (em centavos).
+   RPV: paga em até 60 dias da entrega da requisição, até 60 salários mínimos (Lei 10.259/2001, art. 17, §§ 1º e 4º).
+   Precatório: apresentado até 1º de fevereiro entra no orçamento do ano seguinte e é pago até o fim dele (CF, art. 100, § 5º, EC 136/2025).
+   Quem vê: todos, menos a recepção. Valores, cadastro e cobrança: só quem cuida do financeiro. */
+const RQ_ETAPAS=[["prep","Preparada"],["env","Enviada ao tribunal"],["rec","Recebida pelo tribunal"],["prev","Pagamento previsto"],["disp","Disponível para saque"],["saq","Sacada"]];
+const RQ_TIPO={rpv:"RPV",prec:"Precatório"};
+E.req=[
+  {id:1,cli:2,tipo:"rpv",proc:"5000101-10.2026.4.04.7100",v:1260000,pct:30,h:[{e:"prep",dt:util(-30)},{e:"env",dt:util(-26)},{e:"rec",dt:util(-24)}]},
+  {id:2,cli:1,tipo:"rpv",proc:"5000102-20.2026.4.04.7100",v:2430000,pct:30,h:[{e:"env",dt:util(-58)},{e:"rec",dt:util(-55)},{e:"prev",dt:util(-1)},{e:"disp",dt:util(-1)}]},
+  {id:3,cli:5,tipo:"prec",proc:"5000103-30.2025.4.04.7100",v:18750000,pct:30,h:[{e:"prep",dt:util(-340)},{e:"env",dt:util(-335)},{e:"rec",dt:util(-330)}]}];
+const rqNome=(e,t)=>{const n=RQ_ETAPAS.find(x=>x[0]===e)[1];return t==="prec"?n.replace(/^(\S+)a\b/,"$1o"):n}; /* precatório: Preparado, Enviado... */
+const rqPos=e=>RQ_ETAPAS.findIndex(x=>x[0]===e);
+const rqAtual=r=>r.h[r.h.length-1];
+const rqData=(r,e)=>(r.h.find(x=>x.e===e)||{}).dt||"";
+const veRpv=()=>!!E.eu&&eu().nivel!=="rec";
+const rqLista=()=>veRpv()?E.req.filter(r=>areaOk(cliente(r.cli).area)):[];
+const rqHonor=r=>Math.round(r.v*r.pct/100);
+const rqLivre=r=>["disp","saq"].includes(rqAtual(r).e);
+const rqParaCobrar=()=>podeFin()?rqLista().filter(r=>rqLivre(r)&&!r.cob):[];
+function anoOrcamento(ap){const a=+ap.slice(0,4),corte=ap<=a+"-02-01"?a:a+1;return {corte:corte+"-02-01",ano:corte+1,ate:(corte+1)+"-12-31"}}
+function rqPrevisao(r){
+  const at=rqAtual(r), pv=rqData(r,"prev"), saq=r.tipo==="prec"?"Sacado":"Sacada";
+  if(at.e==="saq") return {curto:saq+" em "+longa(at.dt),longo:"Valor sacado em "+longa(at.dt)+"."};
+  if(at.e==="disp") return {curto:"Disponível desde "+longa(at.dt),longo:"O dinheiro está no banco, disponível para saque desde "+longa(at.dt)+"."};
+  if(pv&&!rqData(r,"env")&&!rqData(r,"rec")){const atraso=faltam(pv)<0; /* data oficial do tribunal vale sobre a estimativa */
+    return {ate:pv,atraso,curto:"Previsto para "+longa(pv)+(atraso?", já passou":""),longo:`O tribunal previu o pagamento para ${longa(pv)}.`+(atraso?" A data já passou. Confira o depósito no processo.":"")};}
+  if(r.tipo==="rpv"){const env=rqData(r,"env")||rqData(r,"rec");
+    if(!env) return {curto:"O prazo conta do envio ao tribunal",longo:"O prazo de 60 dias começa quando a RPV é enviada ao tribunal."};
+    const ate=somar(env,60), x=pv||ate, atraso=faltam(x)<0;
+    return {ate:x,atraso,curto:(pv?"Previsto para ":"Pagamento até ")+longa(x)+(atraso?", já passou":""),
+      longo:(pv?`O tribunal previu o pagamento para ${longa(pv)}. `:"")+`Pela lei, a RPV é paga em até 60 dias depois do envio ao tribunal: até ${longa(ate)} (Lei 10.259/2001, art. 17).`+(atraso?" A data já passou. Confira o depósito no processo.":"")};
+  }
+  const ap=rqData(r,"rec")||rqData(r,"env");
+  if(!ap) return {curto:"O ano do pagamento sai quando chegar ao tribunal",longo:"O ano do pagamento depende da data em que o precatório chega ao tribunal."};
+  const o=anoOrcamento(ap), y=+o.corte.slice(0,4), dentro=ap.slice(0,4)===String(y), x=pv||o.ate, atraso=faltam(x)<0;
+  return {ate:x,ano:o.ano,atraso,curto:(pv?"Previsto para "+longa(pv):`Orçamento de ${o.ano}, pago até ${longa(o.ate)}`)+(atraso?", já passou":""),
+    longo:(pv?`O tribunal previu o pagamento para ${longa(pv)}. `:"")+`Chegou ao tribunal em ${longa(ap)}, ${dentro?"até":"depois de"} 1º de fevereiro de ${dentro?y:y-1}. Por isso entra no orçamento de ${o.ano} e deve ser pago até ${longa(o.ate)} (Constituição, art. 100, § 5º).`+(atraso?" A data já passou. Confira o depósito no processo.":"")};
+}
+const rqPassos=r=>{const n=rqPos(rqAtual(r).e);return `<span class="rq-passos" aria-hidden="true">${RQ_ETAPAS.map((_,i)=>`<i class="${i<=n?"p":""}"></i>`).join("")}</span>`};
+function rqLinha(r){const c=cliente(r.cli),at=rqAtual(r),p=rqPrevisao(r);
+  return `<div class="linha com-folga"><button class="corpo" data-a="rpvabrir" data-id="${r.id}"><b>${esc(c.nome)}</b><small>${RQ_TIPO[r.tipo]}, processo <span class="num">${esc(r.proc)}</span></small>${rqPassos(r)}<small class="${p.atraso?"rq-atraso":""}">${esc(p.curto)}</small></button><span class="fim">${podeFin()?`<span class="valor num">${real(r.v)}</span>`:""}<span class="selo ${at.e==="disp"?"prazo":""}">${rqNome(at.e,r.tipo)}</span></span></div>`}
+const rqGrupo=(n,l)=>l.length?`<section class="grupo"><header><h2>${n}</h2><span class="num">${l.length}</span></header><div class="lista rq">${l.map(rqLinha).join("")}</div></section>`:"";
+/* aba do Financeiro */
+function rpvLista(){
+  const l=rqLista().sort((a,b)=>a.id-b.id), disp=l.filter(r=>rqAtual(r).e==="disp"), and=l.filter(r=>rqPos(rqAtual(r).e)<4), saq=l.filter(r=>rqAtual(r).e==="saq");
+  const n=t=>and.filter(r=>r.tipo===t).length, prevH=[...and,...l.filter(r=>rqLivre(r)&&!r.cob)].reduce((s,r)=>s+rqHonor(r),0);
+  return `<div class="rq-topo"><p class="suave peq">${plural(n("rpv"),"RPV","RPVs")} e ${plural(n("prec"),"precatório","precatórios")} em andamento. Honorários previstos: <b class="num">${real(prevH)}</b>.</p>${podeFin()?'<button class="bt p" data-a="rpvnovo">Nova RPV ou precatório</button>':""}</div>`
+    +(rqGrupo("Disponíveis para saque",disp)+rqGrupo("Em andamento",and)+rqGrupo("Sacadas",saq)||vazio("Nenhuma RPV ou precatório","Cadastre quando a requisição for preparada."));
+}
+/* aviso ao financeiro: dinheiro liberado e honorários ainda não cobrados */
+const rpvRecado=()=>rqParaCobrar().map(r=>`<button class="chegou rq-aviso" data-a="rpvabrir" data-id="${r.id}"><span>${RQ_TIPO[r.tipo]} de ${esc(cliente(r.cli).nome)} ${rqAtual(r).e==="disp"?"disponível para saque":r.tipo==="prec"?"sacado":"sacada"}. Cobrar <b class="num">${real(rqHonor(r))}</b> de honorários.</span><span>Cobrar</span></button>`).join("");
+function rpvFicha(c){
+  const l=rqLista().filter(r=>r.cli===c.id), bt=podeFin()?`<button class="bt" style="margin:${l.length?"10px 0 0":"16px 8px 0 0"}" data-a="rpvnovo" data-cli="${c.id}">Nova RPV ou precatório</button>`:"";
+  return l.length?`<section class="grupo" style="margin-top:20px"><header><h2>RPV e precatório</h2><span class="num">${l.length}</span></header><div class="lista rq">${l.map(rqLinha).join("")}</div>${bt}</section>`:veRpv()?bt:"";
+}
+function rpvJanela(r){
+  const c=cliente(r.cli),at=rqAtual(r),n=rqPos(at.e),p=rqPrevisao(r),fin=podeFin(),prox=RQ_ETAPAS.filter((_,i)=>i>n).map(([k])=>[k,rqNome(k,r.tipo)]);
+  janela(`${RQ_TIPO[r.tipo]} de ${esc(c.nome)}`,`<dl class="ficha"><dt>Processo</dt><dd class="num">${esc(r.proc)}</dd>${fin?`<dt>Valor</dt><dd class="num">${real(r.v)}</dd><dt>Honorários</dt><dd class="num">${smN(r.pct)}% = ${real(rqHonor(r))}</dd>`:""}</dl>
+  <ol class="rq-etapas">${RQ_ETAPAS.map(([k,nm],i)=>{const d=rqData(r,k);return `<li class="${i<=n?"rq-ok":""}${i===n?" atual":""}"><i>${i<=n?ic("ok"):""}</i><span><b>${rqNome(k,r.tipo)}</b><small class="num">${d?(k==="prev"?"Para "+longa(d):longa(d)):i<=n?"Sem data registrada":i===n+1?"Próxima etapa":""}</small></span></li>`}).join("")}</ol>
+  <p class="texto">${esc(p.longo)}</p>`
+  +(rqLivre(r)&&fin?(r.cob?'<div class="sugestao"><b>Cobrança lançada</b>Está em A receber.</div>':`<div class="sugestao"><b class="num">Sugestão: cobrar ${real(rqHonor(r))}</b>${smN(r.pct)}% de honorários sobre ${real(r.v)}, como no contrato.</div><button class="bt p" data-a="rpvcobrar" data-id="${r.id}" style="margin-bottom:18px">Lançar cobrança</button>`):"")
+  +(rqLivre(r)&&!fin?'<p class="dica" style="margin-top:0">O financeiro já foi avisado para cobrar os honorários.</p>':"")
+  +(prox.length?`<form data-f="rpvetapa" data-id="${r.id}" novalidate><h3 class="rq-h">Registrar etapa</h3>${campo("Etapa",`<select name="etapa">${opcoes(prox,prox[0][0])}</select>`)}${campo("Data",`<input type="date" name="dt" value="${HOJE}">`)}<p class="dica">Em Pagamento previsto, use a data que o tribunal deu para pagar.</p><div class="erro" role="alert" hidden></div><button class="bt p cheio">Registrar etapa</button></form>`:""));
+}
+Object.assign(A,{
+  rpvabrir(d){const r=E.req.find(x=>x.id===+d.id);if(!veRpv()||!r||!areaOk(cliente(r.cli).area))return;rpvJanela(r)},
+  rpvnovo(d){if(!podeFin())return;const lista=E.clientes.filter(c=>areaOk(c.area)).map(c=>[c.id,c.nome]);
+    janela("Nova RPV ou precatório",`<form data-f="rpvnovo" novalidate>${campo("Cliente",`<select name="cli">${opcoes([["","Escolha o cliente"],...lista],d.cli||"")}</select>`)}<div class="dupla">${campo("Tipo",`<select name="tipo">${opcoes(Object.entries(RQ_TIPO),"rpv")}</select>`)}${campo("Honorários (%)",'<input name="pct" inputmode="decimal" autocomplete="off" value="30">')}</div>${campo("Número do processo",'<input name="proc" autocomplete="off">')}${campo("Valor da requisição",'<input name="valor" inputmode="decimal" autocomplete="off" placeholder="0,00">')}<p class="dica">RPV vai até 60 salários mínimos, ${real(TETO_JEF)}. Acima disso, é precatório.</p>${campo("Etapa atual",`<select name="etapa">${opcoes(RQ_ETAPAS.slice(0,5),"prep")}</select>`)}${campo("Data da etapa",`<input type="date" name="dt" value="${HOJE}">`)}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Cadastrar</button></form>`)},
+  rpvcobrar(d){const r=E.req.find(x=>x.id===+d.id);if(!podeFin()||!r||!rqLivre(r)||r.cob)return;
+    janela("Cobrar honorários",`<dl class="ficha"><dt>Cliente</dt><dd>${esc(cliente(r.cli).nome)}</dd><dt>${RQ_TIPO[r.tipo]}</dt><dd class="num">${real(r.v)}</dd><dt>Sugestão</dt><dd class="num">${smN(r.pct)}% = ${real(rqHonor(r))}</dd></dl><form data-f="rpvcob" data-id="${r.id}" novalidate><div class="dupla">${campo("Valor a cobrar",`<input name="valor" inputmode="decimal" autocomplete="off" value="${nu(rqHonor(r))}">`)}${campo("Vence em",`<input type="date" name="dt" value="${util(5)}">`)}</div><p class="dica">Vai para A receber, no nome do cliente.</p><div class="erro" role="alert" hidden></div><button class="bt p cheio">Lançar cobrança</button></form>`)}
+});
+function rpvEnviar(k,v,din,form,er){
+  if(!veRpv()) return;
+  if(k==="rpvnovo"){
+    if(!podeFin()) return;
+    const proc=v.proc.trim(), pct=+String(v.pct).trim().replace(",",".");
+    if(!proc) return er("Escreva o número do processo.");
+    if(!String(v.pct).trim()||!(pct>=0&&pct<=100)) return er("Informe os honorários, de 0 a 100%.");
+    if(v.tipo==="rpv"&&din>TETO_JEF) return er(`RPV vai até ${real(TETO_JEF)}. Acima disso, cadastre como precatório.`);
+    if(!RQ_ETAPAS.slice(0,5).some(x=>x[0]===v.etapa)) return;
+    if(v.etapa!=="prev"&&v.dt>HOJE) return er("A data não pode ser no futuro.");
+    const r={id:++seq,cli:+v.cli,tipo:v.tipo==="prec"?"prec":"rpv",proc,v:din,pct,h:[{e:v.etapa,dt:v.dt}]};E.req.push(r);
+    J.close();desenhar();return avisar(r.tipo==="rpv"?"RPV cadastrada":"Precatório cadastrado",()=>{E.req=E.req.filter(x=>x!==r)},`Cadastrou ${RQ_TIPO[r.tipo]} de ${real(din)}: ${cliente(r.cli).nome}`);
+  }
+  const r=E.req.find(x=>x.id===+form.dataset.id);
+  if(!r||!areaOk(cliente(r.cli).area)) return;
+  const nome=RQ_TIPO[r.tipo]+" de "+cliente(r.cli).nome;
+  if(k==="rpvetapa"){
+    const n=rqPos(rqAtual(r).e), i=rqPos(v.etapa);
+    if(i<=n) return er("Escolha uma etapa depois da atual.");
+    if(v.etapa!=="prev"&&v.dt>HOJE) return er("A data não pode ser no futuro.");
+    const ult=r.h.filter(x=>x.e!=="prev").map(x=>x.dt).sort().pop();
+    if(ult&&v.dt<ult) return er("A data vem antes da etapa anterior, "+longa(ult)+".");
+    const a=[...r.h], disp=v.etapa==="disp";r.h.push({e:v.etapa,dt:v.dt});
+    J.close();desenhar();return avisar(disp?(podeFin()?"Disponível para saque. Cobrança sugerida no Financeiro":"Disponível para saque. O financeiro foi avisado"):rqNome(v.etapa,r.tipo)+": "+longa(v.dt),()=>{r.h=a},`${rqNome(v.etapa,r.tipo)}, ${longa(v.dt)}: ${nome}${disp?". Avisou o financeiro":""}`);
+  }
+  if(k==="rpvcob"){
+    if(!podeFin()||!rqLivre(r)||r.cob) return;
+    const x={id:++seq,cli:r.cli,t:"Honorários sobre "+(r.tipo==="rpv"?"RPV":"precatório"),v:din,dt:v.dt};E.receber.push(x);r.cob=x.id;
+    J.close();desenhar();return avisar("Cobrança lançada em A receber",()=>{E.receber=E.receber.filter(y=>y!==x);delete r.cob},`Lançou cobrança de ${real(din)} sobre ${nome}`);
+  }
+}
+/* == fim rpv == */
 function enviar(form){
   const v=Object.fromEntries(new FormData(form)), k=form.dataset.f, er=m=>{const e=form.querySelector(".erro");e.textContent=m;e.hidden=false};
+  if(k==="leitor") return enviarLeitor(form,v,er);
   if(k==="login"){const m=v.mail.trim().toLowerCase();if(!m||!v.senha)return er("Preencha o e-mail e a senha.");
     const p=E.equipe.find(x=>x.mail===m&&x.senha===v.senha&&!x.off);
     if(!p){form.senha.value="";form.senha.focus();return er("Não deu para entrar. Confira o e-mail e a senha ou fale com quem administra o escritório.")}
@@ -1205,12 +1583,15 @@ function enviar(form){
   if("t" in v&&!v.t.trim()) return er("Escreva o que precisa ser feito.");
   if("cli" in v&&!v.cli) return er("Escolha o cliente.");
   if("dt" in v&&!/^\d{4}-\d{2}-\d{2}$/.test(v.dt)) return er("Escolha uma data.");
+  if(k==="hcontrato"||k==="hganhou") return enviarHon(form,v,k,er);
   if(k==="func"){if(!dono())return;const m=v.mail.trim().toLowerCase(),fn=FUNCOES.find(x=>x[0]===v.papel);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return er("Escreva um e-mail válido.");if(E.equipe.some(p=>p.mail===m))return er("Este e-mail já tem acesso.");
     const p={id:"p"+(++seq),nome:v.nome.trim(),papel:fn[0],nivel:fn[1],mail:m,senha:gerarSenha(),troca:true};E.equipe.push(p);desenhar();anotar("Criou o acesso de "+p.nome);return mostrarSenha(p)}
   let din;
   if("desc" in v&&!v.desc.trim()) return er("Escreva do que se trata.");
   if("valor" in v){din=centavos(v.valor);if(!(din>0)) return er("Informe o valor, por exemplo 1.200,50.")}
   if((k==="fin"||k==="pagar")&&!podeFin()) return;
+  if(k==="inss") return calSalvar(form,v,din,er); /* == calendario == */
+  if(k.startsWith("rpv")) return rpvEnviar(k,v,din,form,er); /* == rpv == */
   if(k==="pagar"){
     const x=E.receber.find(y=>y.id===+form.dataset.id),a={...x},falta=x.v-din;
     if(falta<0) return er("O valor é maior que o devido, "+real(x.v)+".");
@@ -1220,7 +1601,7 @@ function enviar(form){
     if(!NF[v.nf]) return er("Diga como fica a nota fiscal.");
     return confirmar("O dinheiro já entrou?",`<b>${real(din)}</b> de ${esc(cliente(x.cli).nome)}, por ${esc(v.forma)}, em ${longa(v.dt)}.<br>${NF[v.nf]}. ${arq?"Comprovante: "+esc(arq):"Sem comprovante"}.<br><span class="suave">${falta?"Ficam "+real(falta)+" em aberto.":"Sai de A receber e vai para Recebidos, com o seu nome."}</span>`,"Sim, já entrou",()=>{
       Object.assign(x,{v:din,pago:v.dt,por:E.eu,forma:v.forma,arq,nf:v.nf});
-      const resto=falta?{id:++seq,cli:x.cli,t:a.t.replace(/ \(restante\)$/,"")+" (restante)",v:falta,dt:a.dt}:null;if(resto)E.receber.push(resto);
+      const resto=falta?{id:++seq,cli:x.cli,hon:x.hon,parte:x.parte,t:a.t.replace(/ \(restante\)$/,"")+" (restante)",v:falta,dt:a.dt}:null;if(resto)E.receber.push(resto);
       J.close();desenhar();avisar("Pagamento registrado",()=>{["pago","por","forma","arq","nf","nfPor"].forEach(c=>delete x[c]);x.v=a.v;if(resto)E.receber=E.receber.filter(y=>y!==resto)},"Registrou pagamento de "+real(din)+" de "+cliente(x.cli).nome);
     });
   }
@@ -1238,7 +1619,7 @@ function enviar(form){
   if(k==="vcausa"||k==="atualiza"||k==="honor"){
     if(!podeCalc()) return;
     const a={vcausa:"causa",atualiza:"atualiza",honor:"honor"}[k];
-    E.cx[a]=a==="causa"?{valor:din,ini:v.ini}:a==="atualiza"?{valor:din,mes:v.mes,indice:v.indice,juros:v.juros,cit:v.cit}:{valor:din};
+    E.cx[a]=a==="causa"?{valor:din,ini:v.ini,d13:!!v.d13}:a==="atualiza"?{valor:din,mes:v.mes,indice:v.indice,juros:v.juros,cit:v.cit}:{valor:din};
     return desenhar();
   }
   if(k==="calc"){
@@ -1269,6 +1650,386 @@ function enviar(form){
   else if(k==="futura"){const f=E.futuras.find(x=>x.id===+form.dataset.id),t=criar({t:"Chamar o cliente: "+f.t.toLowerCase(),cli:f.cli,dt:v.dt,quem:v.quem});msg="Lembrete criado para "+longa(v.dt);reg="Criou lembrete: "+t.t;volta=()=>tirar(t)}
   J.close();desenhar();avisar(msg,volta,reg);
 }
+/* == contrato == contrato de honorários, procuração e declaração de hipossuficiência.
+   Modelos genéricos para o advogado revisar. Os dados de exemplo são inventados. */
+E.doc=null; E.docTipo="contrato";
+E.docEscr={end:"Rua Exemplo, 100, sala 2, Centro, CEP 90000-000",cidade:"Porto Alegre/RS"};
+E.qualif={1:{nac:"brasileiro",civil:"casado(a)",prof:"agricultor",cpf:"123.456.789-09",end:"Estrada Velha, s/n, interior, Porto Alegre/RS, CEP 90000-001"}};
+const DOC_TIPOS=[["contrato","Contrato"],["procuracao","Procuração"],["declaracao","Declaração de hipossuficiência"]];
+const DOC_TITULO={contrato:"Contrato de prestação de serviços de advocacia e honorários",procuracao:"Procuração",declaracao:"Declaração de hipossuficiência"};
+const DOC_PRONTO={contrato:"Contrato pronto para imprimir",procuracao:"Procuração pronta para imprimir",declaracao:"Declaração pronta para imprimir"};
+const CIVIS=["solteiro(a)","casado(a)","em união estável","divorciado(a)","viúvo(a)"];
+const podeDocs = () => ["dono","adv","rec"].includes(eu().nivel); /* financeiro não abre clientes */
+const podeHon = () => ["dono","adv"].includes(eu().nivel); /* a recepção imprime, mas não muda os honorários */
+const advogados = () => E.equipe.filter(p=>p.oab&&!p.off);
+function dadosDoc(c){
+  const d=E.qualif[c.id]||(E.qualif[c.id]={});
+  if(!d.adv) d.adv=advogados().some(p=>p.id===c.quem)?c.quem:(advogados()[0]||{}).id;
+  if(!d.hontipo) Object.assign(d,{hontipo:"pct",pct:"30",valor:0,ganho:true,data:HOJE});
+  return d;
+}
+const UNI=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","catorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+const DEZ=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
+const extenso = n => n===100?"cem":n<20?UNI[n]:DEZ[Math.floor(n/10)]+(n%10?" e "+UNI[n%10]:"");
+const AREA_DOC={prev:"previdenciária",trab:"trabalhista"};
+const pctNum = t => String(+String(t).trim().replace(",",".")).replace(".",","); /* sempre com vírgula, sem zeros sobrando */
+const pctExtenso = t => {const [a,b]=pctNum(t).split(",");return extenso(+a)+(b?" vírgula "+(b[0]==="0"?"zero "+extenso(+b[1]):extenso(+b)):"")+" por cento"};
+const pctOk = t => /^\d{1,3}([.,]\d{1,2})?$/.test(String(t).trim())&&+String(t).replace(",",".")>0&&+String(t).replace(",",".")<=100;
+const branco = '<span class="doc-branco" aria-label="em branco"></span>';
+const ou = v => String(v??"").trim()?esc(String(v).trim()):branco;
+const dataExtenso = s => data(s).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+function faltamDoc(c){
+  const d=dadosDoc(c),f=[["nacionalidade",d.nac],["estado civil",d.civil],["profissão",d.prof],["CPF",d.cpf],["endereço do cliente",d.end],["endereço do escritório",E.docEscr.end],["cidade",E.docEscr.cidade]].filter(([,v])=>!String(v??"").trim()).map(([n])=>n);
+  if(!pessoa(d.adv).oab) f.push("advogado com OAB");
+  return f;
+}
+function qualificacao(c){
+  const d=dadosDoc(c);
+  return `<b>${esc(c.nome.toLocaleUpperCase("pt-BR"))}</b>, ${ou(d.nac)}, ${ou(d.civil)}, ${ou(d.prof)}, inscrito(a) no CPF sob o nº ${ou(d.cpf)}, residente e domiciliado(a) em ${ou(d.end)}`;
+}
+function quemAssina(c){
+  const a=pessoa(dadosDoc(c).adv);
+  return `<b>${esc(a.nome.toLocaleUpperCase("pt-BR"))}</b>, advogado(a), inscrito(a) na ${ou(a.oab)}, integrante do escritório ${esc(E.marca.nome)}, com endereço profissional em ${ou(E.docEscr.end)}`;
+}
+function termosHon(d){
+  if(d.hontipo==="fixo") return d.valor>0?`o valor fixo de <b>${real(d.valor)}</b>`:`o valor fixo de R$ ${branco}`;
+  const n=String(d.pct||"").trim();
+  const p=pctOk(n)?`<b>${esc(pctNum(n))}% (${pctExtenso(n)})</b>`:`${branco}%`;
+  return `${p} sobre o proveito econômico obtido, incluídos os valores atrasados recebidos na via administrativa ou judicial`;
+}
+function papelDoc(c,tipo){
+  const d=dadosDoc(c),a=pessoa(d.adv),prev=c.area==="prev";
+  const cab=`<div class="doc-cab">${logo()}<b>${esc(E.marca.nome)}</b><small>${ou(E.docEscr.end)}</small></div><h1>${DOC_TITULO[tipo].toLocaleUpperCase("pt-BR")}</h1>`;
+  const local=`<p class="doc-local">${ou(E.docEscr.cidade)}, ${dataExtenso(d.data||HOJE)}.</p>`;
+  const linha=(n,papel)=>`<div><b>${esc(n.toLocaleUpperCase("pt-BR"))}</b><small>${papel}</small></div>`;
+  let corpo="";
+  if(tipo==="contrato") corpo=`<p><b>CONTRATANTE:</b> ${qualificacao(c)}.</p><p><b>CONTRATADO(A):</b> ${quemAssina(c)}.</p>
+    <p>As partes ajustam este contrato, que segue as cláusulas abaixo e a Lei nº 8.906/1994 (Estatuto da Advocacia).</p>
+    <h3>CLÁUSULA PRIMEIRA – DO OBJETO</h3><p>O(A) CONTRATADO(A) prestará serviços de advocacia ao(à) CONTRATANTE, na área ${AREA_DOC[c.area]||"jurídica"}, referentes a <b>${esc(c.caso)}</b>, ${prev?"nas esferas administrativa, perante o INSS, e judicial":"perante a Justiça do Trabalho, em todas as instâncias"}, até a decisão final do caso.</p>
+    <h3>CLÁUSULA SEGUNDA – DOS HONORÁRIOS</h3><p>Pelos serviços descritos na cláusula anterior, o(a) CONTRATANTE pagará ao(à) CONTRATADO(A), a título de honorários contratuais, ${termosHon(d)}.${d.ganho?" Os honorários só serão devidos se houver resultado favorável ou proveito econômico para o(a) CONTRATANTE.":""}</p>
+    <p>Parágrafo único. Os honorários de sucumbência fixados pelo juiz pertencem ao(à) advogado(a), conforme o art. 23 da Lei nº 8.906/1994 e o art. 85, § 14, do Código de Processo Civil, e não são descontados dos valores deste contrato.</p>
+    <h3>CLÁUSULA TERCEIRA – DAS DESPESAS</h3><p>Ficam por conta do(a) CONTRATANTE as despesas necessárias ao andamento do caso, quando comprovadas, como custas, perícias, certidões, cópias e deslocamentos.</p>
+    <h3>CLÁUSULA QUARTA – DO VENCIMENTO ANTECIPADO</h3><p>Os honorários vencem de imediato se o(a) CONTRATANTE deixar de pagar as parcelas combinadas ou revogar a procuração sem justo motivo, na proporção do serviço já prestado.</p>
+    <h3>CLÁUSULA QUINTA – DOS HERDEIROS</h3><p>Este contrato obriga as partes e também os seus herdeiros e sucessores.</p>
+    <h3>CLÁUSULA SEXTA – DAS OBRIGAÇÕES DO(A) CONTRATANTE</h3><p>O(A) CONTRATANTE se compromete a manter atualizados o endereço, o telefone e o e-mail, a entregar os documentos pedidos e a avisar antes de trocar senhas de sistemas usados no acompanhamento do caso.</p>
+    <h3>CLÁUSULA SÉTIMA – DO FORO</h3><p>As partes escolhem o foro da comarca de ${ou(E.docEscr.cidade)} para resolver qualquer dúvida sobre este contrato, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+    <p>E, por estarem de acordo, assinam este contrato em duas vias de igual teor e forma, com duas testemunhas.</p>${local}
+    <div class="doc-assina duas">${linha(c.nome,"CONTRATANTE")}${linha(a.nome,"CONTRATADO(A)")}<div><b>&nbsp;</b><small>TESTEMUNHA (nome e CPF)</small></div><div><b>&nbsp;</b><small>TESTEMUNHA (nome e CPF)</small></div></div>`;
+  if(tipo==="procuracao") corpo=`<p><b>OUTORGANTE:</b> ${qualificacao(c)}.</p><p><b>OUTORGADO(A):</b> ${quemAssina(c)}.</p>
+    <p><b>PODERES:</b> Por este instrumento, o(a) OUTORGANTE nomeia o(a) OUTORGADO(A) seu(sua) procurador(a), com os poderes da cláusula <i>ad judicia et extra</i>, para representá-lo(a) em juízo e fora dele${prev?", inclusive perante o INSS e demais órgãos públicos":", inclusive perante a Justiça do Trabalho, o Ministério do Trabalho e demais órgãos públicos"}. Pode propor ações, acompanhar processos em qualquer instância, apresentar defesas, recursos, petições e requerimentos, pedir e retirar documentos e substabelecer, no todo ou em parte, com ou sem reserva de poderes.</p>
+    <p><b>PODERES ESPECIAIS:</b> receber citação, confessar, reconhecer a procedência do pedido, transigir, desistir, renunciar ao direito sobre o qual se funda a ação, receber valores, dar quitação, firmar compromisso e assinar declaração de hipossuficiência econômica (art. 105 do Código de Processo Civil).</p>
+    <p><b>DADOS PESSOAIS:</b> O(A) OUTORGANTE autoriza o uso dos seus dados pessoais, inclusive os de saúde quando necessários, somente para cumprir este mandato, conforme a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados).</p>${local}
+    <div class="doc-assina">${linha(c.nome,"OUTORGANTE")}</div>`;
+  if(tipo==="declaracao") corpo=`<p>Eu, ${qualificacao(c)}, declaro, para os fins dos arts. 98 e 99 do Código de Processo Civil, que não tenho condições de pagar as custas, as despesas do processo e os honorários de advogado sem prejuízo do meu sustento e do sustento da minha família.</p>
+    <p>Sei que a declaração falsa pode me sujeitar às penas da lei. Por ser verdade, assino esta declaração.</p>${local}
+    <div class="doc-assina">${linha(c.nome,"DECLARANTE")}</div>`;
+  return `<span class="selo prazo doc-selo">Modelo</span>${cab}${corpo}`;
+}
+function faltamTexto(c){const f=faltamDoc(c);return f.length?`<b>Faltam no documento:</b> ${esc(f.join(", "))}. Complete aqui ou deixe o espaço em branco para preencher à mão.`:""}
+function telaDocs(c){
+  const d=dadosDoc(c),hon=podeHon(),dis=hon?"":"disabled",f=faltamTexto(c);
+  const tabs=troca("docTipo",DOC_TIPOS).replace('class="troca"','class="troca doc-abas"');
+  return `<button class="bt" data-a="docvoltar" style="margin-bottom:18px">Voltar à ficha</button>`
+  +topo("Documentos de "+esc(c.nome),esc(c.caso))
+  +`<div class="doc-modelo" role="note"><b>Isto é um modelo.</b>O texto sai pronto, mas o advogado responsável deve ler e ajustar cada cláusula ao caso antes de entregar ao cliente.</div>`
+  +tabs
+  +`<div class="doc-grade"><form class="doc-form caixa" data-f="docs" data-id="${c.id}" novalidate>
+    <h2>Dados do cliente</h2>
+    <div class="dupla">${campo("Nacionalidade",`<input name="nac" maxlength="30" autocomplete="off" value="${esc(d.nac)}" placeholder="brasileiro(a)">`)}${campo("Estado civil",`<select name="civil"><option value="">Escolha</option>${opcoes(CIVIS.map(x=>[x,x]),d.civil)}</select>`)}</div>
+    ${campo("Profissão",`<input name="prof" maxlength="60" autocomplete="off" value="${esc(d.prof)}">`)}
+    ${campo("CPF",`<input name="cpf" inputmode="numeric" maxlength="14" autocomplete="off" value="${esc(d.cpf)}" placeholder="000.000.000-00">`)}
+    ${campo("Endereço completo",`<input name="end" maxlength="160" autocomplete="off" value="${esc(d.end)}">`)}
+    <h2 style="margin-top:8px">Escritório</h2>
+    ${campo("Quem assina pelo escritório",`<select name="adv">${opcoes(advogados().map(p=>[p.id,p.nome+" ("+p.oab+")"]),d.adv)}</select>`)}
+    ${campo("Endereço do escritório",`<input name="escend" maxlength="160" autocomplete="off" value="${esc(E.docEscr.end)}">`)}
+    <div class="dupla">${campo("Cidade e foro",`<input name="cidade" maxlength="60" autocomplete="off" value="${esc(E.docEscr.cidade)}">`)}${campo("Data",`<input type="date" name="data" value="${d.data||HOJE}">`)}</div>
+    ${E.docTipo==="contrato"?`<h2 style="margin-top:8px">Honorários</h2>${hon?"":'<p class="dica" style="margin:0 0 12px">Só a sócia e os advogados mudam os honorários.</p>'}
+    ${campo("Como cobra",`<select name="hontipo" ${dis}>${opcoes([["pct","Percentual do que o cliente receber"],["fixo","Valor fixo"]],d.hontipo)}</select>`)}
+    <div class="dupla">${campo("Percentual (%)",`<input name="pct" inputmode="decimal" maxlength="6" autocomplete="off" value="${esc(d.pct)}" ${dis}>`)}${campo("Valor fixo (R$)",`<input name="valor" inputmode="decimal" maxlength="16" autocomplete="off" value="${d.valor>0?nu(d.valor):""}" placeholder="1.500,00" ${dis}>`)}</div>
+    <label class="marcar"><input type="checkbox" name="ganho" ${d.ganho?"checked":""} ${dis}>Só cobra se o cliente ganhar</label>`:""}
+    <div class="doc-faltam" id="doc-faltam" ${f?"":"hidden"}>${f}</div>
+    <label class="marcar"><input type="checkbox" name="revisei">O advogado responsável leu e revisou este texto</label>
+    <div class="erro" role="alert" hidden></div>
+    <button type="button" class="bt p cheio" data-a="docimprimir">Imprimir ou salvar em PDF</button>
+  </form><article class="doc-papel" id="doc-papel" aria-label="Prévia do documento">${papelDoc(c,E.docTipo)}</article></div>`;
+}
+function lerDocs(form){
+  const c=cliente(+form.dataset.id),d=dadosDoc(c),v=Object.fromEntries(new FormData(form));
+  Object.assign(d,{nac:v.nac,civil:v.civil,prof:v.prof,cpf:v.cpf,end:v.end,data:/^\d{4}-\d{2}-\d{2}$/.test(v.data)?v.data:d.data});
+  if(advogados().some(p=>p.id===v.adv)) d.adv=v.adv;
+  E.docEscr.end=v.escend; E.docEscr.cidade=v.cidade;
+  if(podeHon()&&"hontipo" in v){d.hontipo=v.hontipo==="fixo"?"fixo":"pct";d.pct=v.pct;const x=centavos(v.valor);d.valor=x>0?x:0;d.ganho=!!v.ganho}
+  return {c,d,v};
+}
+function mostrarDoc(form){
+  const {c}=lerDocs(form),f=faltamTexto(c),x=$("#doc-faltam");
+  $("#doc-papel").innerHTML=papelDoc(c,E.docTipo); x.innerHTML=f; x.hidden=!f;
+}
+A.docs = d => {if(!podeDocs())return;E.cliente=+d.id;E.doc=+d.id;E.tela="clientes";desenhar(true)};
+A.docvoltar = () => {E.doc=null;desenhar(true)};
+A.docimprimir = () => {
+  const form=$('form[data-f="docs"]'); if(!form||!podeDocs()) return;
+  const {c,d,v}=lerDocs(form), er=m=>{const e=form.querySelector(".erro");e.textContent=m;e.hidden=false;e.scrollIntoView({block:"center"})};
+  if(String(d.cpf||"").trim()&&String(d.cpf).replace(/\D/g,"").length!==11) return er("O CPF precisa ter 11 números.");
+  if(E.docTipo==="contrato"&&podeHon()){
+    if(d.hontipo==="pct"&&!pctOk(d.pct)) return er("Informe o percentual, maior que 0 e até 100, por exemplo 30 ou 12,5.");
+    if(d.hontipo==="fixo"&&!(centavos(v.valor)>0)) return er("Informe o valor, por exemplo 1.200,50.");
+  }
+  if(!v.revisei) return er("Marque que o advogado responsável revisou o texto antes de imprimir.");
+  let p=$("#impressao"); if(!p){p=document.createElement("div");p.id="impressao";document.body.append(p)}
+  p.innerHTML=`<article class="doc-papel">${papelDoc(c,E.docTipo)}</article>`;
+  avisar(DOC_PRONTO[E.docTipo],null,"Gerou "+DOC_TITULO[E.docTipo].toLowerCase()+" de "+c.nome);
+  document.body.classList.add("imprimindo"); window.print();
+};
+/* depois de imprimir, a impressão das outras telas volta ao normal e o documento sai da memória da página */
+addEventListener("afterprint",()=>{document.body.classList.remove("imprimindo");const p=$("#impressao");if(p)p.innerHTML=""});
+const docBotao = c => podeDocs()?`<button class="bt" data-a="docs" data-id="${c.id}">Gerar documentos</button>`:"";
+{ const telaAntes=TELAS.clientes, irAntes=A.ir, cliAntes=A.cliente, enviarAntes=enviar;
+  TELAS.clientes=function(){return E.cliente&&E.doc===E.cliente&&podeDocs()?telaDocs(cliente(E.cliente)):telaAntes.call(this)};
+  A.ir=d=>{E.doc=null;irAntes(d)}; A.cliente=d=>{E.doc=null;cliAntes(d)};
+  enviar=form=>form.dataset.f==="docs"?A.docimprimir():enviarAntes(form); }
+document.addEventListener("input",e=>{const f=e.target.closest('form[data-f="docs"]');if(f&&e.target.name!=="revisei")mostrarDoc(f)});
+document.addEventListener("change",e=>{const f=e.target.closest('form[data-f="docs"]');if(f&&e.target.name!=="revisei")mostrarDoc(f)});
+/* == fim contrato == */
+/* == prorrogacao == */
+/* Benefício por incapacidade temporária (Lei 8.213/1991, art. 60, §§ 8º e 9º): cessa na DCB, a não ser que o segurado peça a prorrogação.
+   O pedido é feito nos 15 dias antes da DCB, como no sistema de referência. A janela não soma dias ao benefício.
+   Dados no cliente: c.ben = {dcb, st: ""|"pedido"|"espera"|"prorrogado"|"cessado", pedido, ev:[{tipo,dt,antes,nova,por}]} */
+const PR_ETAPAS = {fechada:"Janela não aberta",pode:"Pode pedir",pedido:"Pedido feito",espera:"Aguardando perícia ou decisão",prorrogado:"Prorrogado",cessado:"Cessado",passou:"DCB passou sem pedido"};
+const PR_EV = {dcb:"DCB informada",pedido:"Pedido de prorrogação feito",espera:"Aguardando perícia ou decisão",prorrogado:"Benefício prorrogado",cessado:"Benefício cessado"};
+const prTemp = c => !!c && /incapacidade tempor/i.test(c.caso);
+const prInicio = b => somar(b.dcb,-15);
+function prEtapa(b){
+  if(!b||!b.dcb) return "";
+  if(["pedido","espera","cessado"].includes(b.st)) return b.st;
+  if(HOJE<prInicio(b)) return b.st==="prorrogado"?"prorrogado":"fechada";
+  return HOJE<=b.dcb?"pode":"passou";
+}
+const prPode = c => !!E.eu&&(dono()||c.quem===E.eu); /* só a sócia e o responsável pelo cliente mudam a prorrogação */
+const prSelo = e => `<span class="selo pr-${e}">${PR_ETAPAS[e]}</span>`;
+function prAlertas(){
+  return E.clientes.filter(c=>c.ben&&c.ben.dcb&&areaOk(c.area)&&prPode(c)).map(c=>{const b=c.ben,e=prEtapa(b),f=faltam(b.dcb),n=c.nome;
+    if(e==="pode") return {c,k:"alerta",t:"Pedir a prorrogação de "+n,s:"DCB em "+longa(b.dcb)+(f?", faltam "+plural(f,"dia","dias"):", é hoje")+".",b:"Pedir"};
+    if(e==="passou") return {c,k:"alerta",t:"A DCB de "+n+" passou sem pedido",s:"Era "+longa(b.dcb)+". Confirme se o benefício cessou.",b:"Conferir"};
+    if(e==="pedido"||e==="espera") return {c,k:"chegou",t:"Prorrogação de "+n+" aguardando",s:"Pedido em "+longa(b.pedido)+". DCB "+longa(b.dcb)+".",b:"Ver"};
+    if((e==="fechada"||e==="prorrogado")&&f<=30) return {c,k:"chegou",t:"DCB de "+n+" chegando",s:"A janela abre em "+longa(prInicio(b))+".",b:"Ver"};
+    return null}).filter(Boolean).sort((a,b)=>a.c.ben.dcb.localeCompare(b.c.ben.dcb));
+}
+const prorrogaRecados = () => prAlertas().map(x=>`<button class="${x.k} pr-rec" data-a="prver" data-id="${x.c.id}"><span class="bola-ic">${ic("futuras")}</span><span class="meio"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span>${x.b}</span></button>`).join("");
+function prorrogaFuturas(){
+  if(!areaOk("prev")) return "";
+  const l=E.clientes.filter(c=>c.area==="prev"&&prTemp(c)).sort((a,b)=>(a.ben?.dcb||"9").localeCompare(b.ben?.dcb||"9"));
+  if(!l.length) return "";
+  return `<section class="grupo" id="pr-futuras"><header><h2>Benefícios temporários</h2><span>Prorrogação</span></header><div class="lista">${l.map(c=>{const b=c.ben,e=prEtapa(b);
+    return `<div class="linha com-folga"><button class="corpo" data-a="prver" data-id="${c.id}"><b>${esc(c.nome)}</b><small>${b&&b.dcb?(e==="cessado"?"Cessado. Última DCB "+longa(b.dcb):"DCB "+longa(b.dcb)+". Janela para pedir: "+curta(prInicio(b))+" a "+curta(b.dcb)):"Falta informar a DCB"}.</small></button><span class="fim">${e?prSelo(e):'<span class="selo">Sem DCB</span>'}${b&&b.dcb&&e!=="cessado"?`<span class="quando num ${e==="pode"||e==="passou"?"h":""}">${espera(b.dcb)}</span>`:""}</span></div>`}).join("")}</div></section>`;
+}
+function prorrogaFicha(c){
+  if(!prTemp(c)) return "";
+  const b=c.ben, e=prEtapa(b), pode=prPode(c), bt=(v,n,p)=>`<button class="bt${p?" p":""}" data-a="prorroga" data-id="${c.id}" data-v="${v}">${n}</button>`;
+  const semPed=e==="cessado"&&(!b.pedido||!(b.ev||[]).some(x=>x.tipo==="pedido")); /* cessou sem pedido: não marca pedido nem espera */
+  const ordem=semPed?["fechada","passou","cessado"]:["fechada","pode","pedido","espera",e==="cessado"?"cessado":"prorrogado"], i=ordem.indexOf(e==="passou"?"pode":e);
+  let nota="", bts="";
+  if(!e){nota="Informe a data de cessação (DCB) que aparece no benefício. O aplicativo avisa quando abrir a janela para pedir a prorrogação.";bts=bt("dcb","Informar a DCB",1)}
+  else if(e==="fechada"||e==="prorrogado"){nota="A janela para pedir abre em "+longa(prInicio(b))+", 15 dias antes da DCB.";bts=bt("dcb","Corrigir a DCB")}
+  else if(e==="pode"){const f=faltam(b.dcb);nota=f?"Pode pedir até "+longa(b.dcb)+". Faltam "+plural(f,"dia","dias")+".":"Hoje é o último dia para pedir.";bts=bt("pedido","Registrar o pedido",1)+bt("dcb","Corrigir a DCB")}
+  else if(e==="passou"){nota="A DCB passou e não há pedido registrado. Confirme se o benefício cessou.";bts=bt("cessado","Confirmar cessação",1)+bt("dcb","Corrigir a DCB")}
+  else if(e==="pedido"){nota="Pedido feito em "+longa(b.pedido)+". Registre a perícia ou a decisão quando sair.";bts=bt("espera","Aguardando perícia")+bt("prorrogado","Foi prorrogado",1)+bt("cessado","Foi cessado")}
+  else if(e==="espera"){nota="Pedido feito em "+longa(b.pedido)+(b.pericia?". Perícia em "+longa(b.pericia):"")+". Registre a decisão quando sair.";bts=bt("prorrogado","Foi prorrogado",1)+bt("cessado","Foi cessado")}
+  else if(e==="cessado") nota="Benefício cessado. Última DCB: "+longa(b.dcb)+".";
+  const hist=b&&b.ev&&b.ev.length?`<div class="pr-hist"><h3>Histórico</h3>${b.ev.map((x,i)=>[x,i]).sort((a,b)=>b[0].dt.localeCompare(a[0].dt)||b[1]-a[1]).map(([x])=>x).map(x=>`<p><span class="num">${longa(x.dt)}</span> · ${PR_EV[x.tipo]}${x.nova&&x.antes?`: DCB de ${curta(x.antes)} para ${longa(x.nova)}`:x.nova?": "+longa(x.nova):""}${x.por?` <span class="suave">(${esc(pessoa(x.por).nome)})</span>`:""}</p>`).join("")}</div>`:"";
+  return `<section class="pr" id="prorroga" aria-label="Prorrogação do benefício"><header><h2>Prorrogação do benefício</h2>${e?prSelo(e):'<span class="selo">Sem DCB</span>'}</header>`
+    +(e?`<ol class="pr-etapas" aria-label="Etapas">${ordem.map((x,j)=>`<li class="${j<i?"feito":""}" ${j===i?'aria-current="step"':""}>${PR_ETAPAS[x]}</li>`).join("")}</ol>`:"")
+    +(b&&b.dcb?`<dl class="ficha"><dt>DCB</dt><dd class="num">${longa(b.dcb)}</dd><dt>Janela para pedir</dt><dd class="num">${longa(prInicio(b))} a ${longa(b.dcb)}</dd></dl>`:"")
+    +`<p class="pr-nota ${e==="pode"||e==="passou"?"forte":""}">${nota}</p>`
+    +(pode?(bts?`<div class="bts">${bts}</div>`:""):`<p class="pr-nota">Só a sócia e ${esc(pessoa(c.quem).nome)} mudam a prorrogação.</p>`)+hist+`</section>`;
+}
+const PR_JAN = {dcb:"Data de cessação (DCB)",pedido:"Pedido de prorrogação",espera:"Aguardando perícia",prorrogado:"Benefício prorrogado",cessado:"Benefício cessado"};
+Object.assign(A,{
+  prver(d){if(J.open)J.close();A.cliente(d);const s=$("#prorroga");if(s)s.scrollIntoView({block:"start"})},
+  prorroga(d){const c=cliente(+d.id),b=c&&c.ben,v=d.v;if(!c||!prPode(c)||!PR_JAN[v]||(v!=="dcb"&&!(b&&b.dcb)))return;
+    const dt=(n,r,val,ex="")=>campo(r,`<input type="date" name="${n}" value="${val||""}" ${ex}>`);
+    const campos=v==="dcb"?dt("dcb","Data de cessação (DCB)",b&&b.dcb)+'<p class="dica">A janela para pedir a prorrogação abre 15 dias antes desta data.</p>'
+      :v==="pedido"?dt("em","Data do pedido",HOJE,`min="${prInicio(b)}" max="${HOJE}"`)+`<p class="dica">O pedido vale entre ${longa(prInicio(b))} e ${longa(b.dcb)}.</p>`
+      :v==="espera"?dt("pericia","Data da perícia, se já marcada","",b.pedido?`min="${b.pedido}"`:"")
+      :v==="prorrogado"?`<div class="dupla">${dt("em","Data da decisão",HOJE,`${b.pedido?`min="${b.pedido}" `:""}max="${HOJE}"`)}${dt("nova","Nova DCB","",`min="${somar(b.dcb,1)}"`)}</div><p class="dica">A nova DCB substitui a anterior. O histórico guarda as duas.</p>`
+      :dt("em","Data da decisão ou da confirmação",HOJE,`min="${b.pedido||b.dcb}" max="${HOJE}"`);
+    janela(PR_JAN[v],`<p class="suave" style="margin-bottom:16px">${esc(c.nome)}${b&&b.dcb?". DCB atual: "+longa(b.dcb):""}.</p><form data-f="prorroga" data-id="${c.id}" data-v="${v}" novalidate>${campos}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Salvar</button></form>`)}
+});
+const prData = s => /^\d{4}-\d{2}-\d{2}$/.test(s||"");
+function prEnviar(form){
+  const v=Object.fromEntries(new FormData(form)), c=cliente(+form.dataset.id), k=form.dataset.v, er=m=>{const e=form.querySelector(".erro");e.textContent=m;e.hidden=false};
+  if(!c||!prPode(c)) return;
+  const a=c.ben?JSON.parse(JSON.stringify(c.ben)):null, b=c.ben||(c.ben={dcb:"",st:"",ev:[]}), ev=x=>b.ev.push({...x,por:E.eu});
+  let msg, reg;
+  if(k==="dcb"){if(!prData(v.dcb)){if(!a)delete c.ben;return er("Escolha a data de cessação.")}
+    if(a&&a.dcb===v.dcb) return er("Esta já é a DCB registrada.");
+    ev({tipo:"dcb",dt:HOJE,antes:b.dcb||"",nova:v.dcb});b.dcb=v.dcb;if(b.st!=="prorrogado")b.st="";msg="DCB registrada: "+longa(v.dcb);reg="Registrou a DCB de "+c.nome+": "+longa(v.dcb)}
+  else if(k==="pedido"){if(prEtapa(b)!=="pode") return;if(!prData(v.em)) return er("Escolha a data do pedido.");
+    if(v.em>HOJE) return er("A data do pedido não pode ser no futuro.");
+    if(v.em<prInicio(b)||v.em>b.dcb) return er("O pedido só vale entre "+longa(prInicio(b))+" e "+longa(b.dcb)+".");
+    b.st="pedido";b.pedido=v.em;ev({tipo:"pedido",dt:v.em});msg="Pedido de prorrogação registrado";reg="Registrou o pedido de prorrogação de "+c.nome}
+  else if(k==="espera"){if(prEtapa(b)!=="pedido") return;if(v.pericia&&!prData(v.pericia)) return er("Escolha uma data válida.");
+    if(v.pericia&&b.pedido&&v.pericia<b.pedido) return er("A perícia não pode ser antes do pedido ("+longa(b.pedido)+").");
+    b.st="espera";b.pericia=v.pericia||"";ev({tipo:"espera",dt:HOJE});msg="Aguardando perícia ou decisão";reg="Marcou como aguardando perícia a prorrogação de "+c.nome}
+  else if(k==="prorrogado"){if(!["pedido","espera"].includes(prEtapa(b))) return;if(!prData(v.em)) return er("Escolha a data da decisão.");if(v.em>HOJE) return er("A data da decisão não pode ser no futuro.");
+    if(b.pedido&&v.em<b.pedido) return er("A decisão não pode ser antes do pedido ("+longa(b.pedido)+").");
+    if(!prData(v.nova)) return er("Escolha a nova DCB.");if(v.nova<=b.dcb) return er("A nova DCB precisa ser depois de "+longa(b.dcb)+".");
+    ev({tipo:"prorrogado",dt:v.em,antes:b.dcb,nova:v.nova});b.dcb=v.nova;b.st="prorrogado";delete b.pedido;delete b.pericia;msg="Prorrogado até "+longa(v.nova);reg="Registrou a prorrogação de "+c.nome+" até "+longa(v.nova)}
+  else if(k==="cessado"){if(!["pedido","espera","passou"].includes(prEtapa(b))) return;if(!prData(v.em)) return er("Escolha a data.");if(v.em>HOJE) return er("A data não pode ser no futuro.");
+    if(b.pedido&&v.em<b.pedido) return er("A decisão não pode ser antes do pedido ("+longa(b.pedido)+").");
+    if(!b.pedido&&v.em<b.dcb) return er("A cessação não pode ser antes da DCB ("+longa(b.dcb)+").");
+    b.st="cessado";ev({tipo:"cessado",dt:v.em});msg="Benefício marcado como cessado";reg="Marcou como cessado o benefício de "+c.nome}
+  else return;
+  J.close();desenhar();avisar(msg,()=>{if(a)c.ben=a;else delete c.ben},reg);
+}
+/* o formulário da prorrogação é tratado aqui, antes do enviar() geral */
+document.addEventListener("submit",e=>{if(e.target.dataset?.f!=="prorroga")return;e.preventDefault();e.stopImmediatePropagation();prEnviar(e.target)},true);
+/* exemplo inventado: a DCB de Marlene Dutra abre a janela há 3 dias */
+Object.assign(cliente(2),{ben:{dcb:iso(daqui(12)),st:"",ev:[{tipo:"dcb",dt:iso(daqui(-108)),antes:"",nova:iso(daqui(12)),por:"c"}]}});
+/* == fim prorrogacao == */
+/* == honorarios == */
+/* Honorários montados por partes, como no sistema de origem: percentual dos atrasados, valor fixo,
+   benefícios ou salários e percentual no êxito. Cada parte é cobrada já ou só no êxito, em parcelas.
+   As cobranças viram linhas de E.receber (hon = cliente, parte = id), e o pagamento segue as regras de sempre. */
+const HON_TIPOS = {atrasados:"Percentual dos atrasados",fixo:"Valor fixo",beneficios:"Benefícios ou salários",exito:"Percentual no êxito"};
+const HON_EXITO = {aguarda:["Aguardando êxito","prazo"],ganhou:["Êxito alcançado",""],perdeu:["Sem êxito","volta"]};
+E.contratos = {
+  2:{dt:util(6),exito:"aguarda",partes:[{id:"h1",tipo:"atrasados",pct:30,base:1800000,quando:"exito",parc:3},{id:"h2",tipo:"beneficios",qtd:1,ref:120000,quando:"ja",parc:1}]},
+  7:{dt:util(12),exito:"aguarda",partes:[{id:"h3",tipo:"fixo",v:90000,quando:"ja",parc:1},{id:"h4",tipo:"exito",pct:20,base:0,quando:"exito",parc:1}]}};
+Object.assign(E.receber.find(x=>x.id===3),{hon:2,parte:"h2"});
+Object.assign(E.receber.find(x=>x.id===4),{hon:7,parte:"h3"});
+const honPct = s => /^\d{1,3}([.,]\d{1,2})?$/.test(String(s).trim())?+String(s).trim().replace(",","."):NaN;
+const honDin = s => String(s??"").trim()?centavos(s):0;
+const honMes = (s,i) => {const [y,m,d]=s.split("-").map(Number),x=new Date(y,m-1+i,1);x.setDate(Math.min(d,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return iso(x)};
+const honTemExito = ct => ct.partes.some(p=>p.quando==="exito");
+const honPctTx = n => String(n).replace(".",",")+"%";
+function honValor(p){ /* centavos, ou null quando ainda falta a base */
+  if(p.tipo==="fixo") return p.v>0?p.v:null;
+  if(p.tipo==="beneficios") return p.qtd>0&&p.ref>0?p.qtd*p.ref:null;
+  return p.base>0&&p.pct>0?Math.round(p.base*p.pct/100):null;
+}
+const honPend = p => p.tipo==="exito"?"Sai do valor da condenação ou do acordo":p.tipo==="atrasados"?"Falta o total dos atrasados":"Falta o valor";
+function honRotulo(p){
+  if(p.tipo==="atrasados") return honPctTx(p.pct)+" dos atrasados";
+  if(p.tipo==="exito") return honPctTx(p.pct)+" do que ganhar";
+  if(p.tipo==="beneficios") return plural(p.qtd,"benefício ou salário","benefícios ou salários");
+  return "valor fixo";
+}
+function honDetalhe(p,ct){
+  const d=p.tipo==="atrasados"||p.tipo==="exito"?(p.base>0?honPctTx(p.pct)+" de "+real(p.base):"valor ainda não conhecido"):p.tipo==="beneficios"?p.qtd+" × "+real(p.ref):"valor certo";
+  const q=p.quando==="exito"?(ct&&ct.exito==="perdeu"?"sem êxito, não cobra":"só no êxito"):"cobrança imediata";
+  return d+" · "+q+" · "+plural(p.parc,"parcela","parcelas");
+}
+function contaHon(cli){
+  const ct=E.contratos[cli]; if(!ct) return null;
+  const l=ct.partes.map(p=>({p,val:honValor(p),perdeu:p.quando==="exito"&&ct.exito==="perdeu",espera:p.quando==="exito"&&ct.exito==="aguarda"}));
+  const hs=E.receber.filter(x=>x.hon===cli), recebido=somaV(hs.filter(x=>x.pago)), previsto=l.filter(x=>!x.perdeu).reduce((a,x)=>a+(x.val||0),0);
+  return {ct,l,previsto,recebido,aReceber:Math.max(0,previsto-recebido),aberto:somaV(hs.filter(x=>!x.pago)),noExito:l.filter(x=>x.espera).reduce((a,x)=>a+(x.val||0),0),pend:l.filter(x=>x.val===null&&!x.perdeu).length};
+}
+/* abre as cobranças: tira as que não foram pagas e refaz o que falta de cada parte, em parcelas mensais */
+function gerarHon(cli,ct){
+  E.receber=E.receber.filter(x=>!(x.hon===cli&&!x.pago));
+  for(const p of ct.partes){
+    if(p.quando==="exito"&&ct.exito!=="ganhou") continue;
+    const val=honValor(p); if(!val) continue;
+    const pg=E.receber.filter(x=>x.hon===cli&&x.parte===p.id&&x.pago), falta=val-somaV(pg); if(falta<=0) continue;
+    const n=Math.max(1,p.parc-pg.length), cada=Math.floor(falta/n), ini=p.quando==="exito"?ct.dtExito||ct.dt:ct.dt;
+    E.receber=E.receber.map(x=>{const j=pg.indexOf(x);return j<0?x:{...x,t:"Honorários, "+honRotulo(p)+(pg.length+n>1?", parcela "+(j+1)+" de "+(pg.length+n):"")}}); /* cópia: o desfazer volta o texto antigo */
+    for(let i=0;i<n;i++) E.receber.push({id:++seq,cli,hon:cli,parte:p.id,t:"Honorários, "+honRotulo(p)+(pg.length+n>1?", parcela "+(pg.length+i+1)+" de "+(pg.length+n):""),v:i===n-1?falta-cada*(n-1):cada,dt:honMes(ini,pg.length+i)});
+  }
+}
+function blocoHon(c){
+  const k=contaHon(c.id), cab=`<header><h2>Honorários do contrato</h2>${k&&honTemExito(k.ct)?`<span class="selo ${HON_EXITO[k.ct.exito][1]}">${HON_EXITO[k.ct.exito][0]}</span>`:""}</header>`;
+  if(!k) return `<section class="grupo hon">${cab}${vazio("Sem honorários montados","Junte as partes do contrato: percentual dos atrasados, valor fixo, benefícios ou êxito.")}<div class="bts hon-bts" style="margin-top:12px"><button class="bt p" data-a="honedita" data-id="${c.id}">Montar os honorários</button></div></section>`;
+  const temExito=honTemExito(k.ct);
+  return `<section class="grupo hon">${cab}<dl class="hon-tot"><div><dt>Total previsto</dt><dd class="num">${real(k.previsto)}</dd></div><div><dt>Já recebido</dt><dd class="num">${real(k.recebido)}</dd></div><div class="falta"><dt>A receber</dt><dd class="num">${real(k.aReceber)}</dd></div></dl>
+  <ul class="hon-notas">${k.noExito?`<li>Desse total, ${real(k.noExito)} só se houver êxito.</li>`:""}${k.aberto?`<li>${real(k.aberto)} em cobranças abertas no Financeiro.</li>`:""}${k.pend?`<li>${plural(k.pend,"parte ainda sem valor","partes ainda sem valor")}: o valor sai no êxito.</li>`:""}</ul>
+  <div class="lista">${k.l.map(x=>`<div class="linha com-folga"><span class="corpo"><b>${esc(HON_TIPOS[x.p.tipo])}</b><small>${esc(honDetalhe(x.p,k.ct))}</small></span><span class="fim"><span class="valor num">${x.perdeu?"Não cobra":x.val===null?"A definir":real(x.val)}</span></span></div>`).join("")}</div>
+  <div class="bts hon-bts"><button class="bt" data-a="honedita" data-id="${c.id}">Mudar as partes</button>${temExito&&k.ct.exito==="aguarda"?`<button class="bt p" data-a="honganhou" data-id="${c.id}">Ganhou: cobrar o êxito</button><button class="bt" data-a="honperdeu" data-id="${c.id}">Não houve êxito</button>`:""}</div></section>`;
+}
+function telaContratos(){
+  const cs=E.clientes.filter(c=>areaOk(c.area)).sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")), com=cs.filter(c=>E.contratos[c.id]), sem=cs.filter(c=>!E.contratos[c.id]);
+  const ks=com.map(c=>[c,contaHon(c.id)]);
+  return (ks.length?`<section class="grupo"><header><h2>Com honorários montados</h2><span class="num">${real(ks.reduce((a,[,k])=>a+k.aReceber,0))} a receber</span></header><div class="lista">${ks.map(([c,k])=>`<div class="linha com-folga"><button class="corpo" data-a="hon" data-id="${c.id}"><b>${esc(c.nome)}</b><small>${esc(k.ct.partes.map(honRotulo).join(" + "))}</small><small>${honTemExito(k.ct)?HON_EXITO[k.ct.exito][0]+". ":""}Recebido ${real(k.recebido)}</small></button><span class="fim"><span class="valor num">${real(k.previsto)}</span><span class="quando num">previsto</span></span></div>`).join("")}</div></section>`:"")
+  +(sem.length?`<section class="grupo"><header><h2>Sem honorários montados</h2><span class="num">${sem.length}</span></header><div class="lista">${sem.map(c=>`<div class="linha com-folga"><button class="corpo" data-a="honedita" data-id="${c.id}"><b>${esc(c.nome)}</b><small>${esc(c.caso)}</small></button><span class="fim"><span class="quando">Montar</span></span></div>`).join("")}</div></section>`:"");
+}
+const honRasc = p => ({id:p.id,tipo:p.tipo,quando:p.quando,parc:String(p.parc||1),pct:p.pct?String(p.pct).replace(".",","):"",base:p.base?nu(p.base):"",fixo:p.v?nu(p.v):"",qtd:p.qtd?String(p.qtd):"",ref:p.ref?nu(p.ref):""});
+const honLer = r => ({id:r.id,tipo:r.tipo,quando:r.tipo==="exito"?"exito":r.quando,parc:+r.parc,...(r.tipo==="atrasados"||r.tipo==="exito"?{pct:honPct(r.pct),base:honDin(r.base)}:r.tipo==="fixo"?{v:honDin(r.fixo)}:{qtd:+r.qtd,ref:honDin(r.ref)})});
+function honValidar(ps,exito){ /* mesmas regras do sistema de origem, com o número da parte na mensagem; depois do êxito o valor dele é obrigatório */
+  if(!ps.length) return "Junte pelo menos uma parte dos honorários.";
+  for(const [i,p] of ps.entries()){const n="Parte "+(i+1)+": ";
+    if((p.tipo==="atrasados"||p.tipo==="exito")&&!(p.pct>0&&p.pct<=100)) return n+"o percentual precisa ser maior que zero e no máximo 100%.";
+    if(p.tipo==="atrasados"&&!(p.base>0)) return n+"informe o total dos atrasados, por exemplo 18.000,00.";
+    if(p.tipo==="exito"&&exito==="ganhou"&&!(p.base>0)) return n+"informe o valor da condenação ou do acordo.";
+    if(p.tipo==="exito"&&!(p.base>=0)) return n+"o valor esperado está errado. Deixe em branco se ainda não sabe.";
+    if(p.tipo==="fixo"&&!(p.v>0)) return n+"informe um valor fixo maior que zero.";
+    if(p.tipo==="beneficios"&&!(Number.isInteger(p.qtd)&&p.qtd>0&&p.qtd<=120&&p.ref>0)) return n+"informe quantos benefícios ou salários e o valor de cada um.";
+    if(!(Number.isInteger(p.parc)&&p.parc>=1&&p.parc<=60)) return n+"as parcelas vão de 1 a 60.";
+  }
+  return "";
+}
+function honPrevia(){
+  const ps=E.honEd.partes.map(honLer); if(!ps.length) return "<b>Nenhuma parte ainda</b>";
+  const v=ps.map(honValor), ja=ps.reduce((a,p,i)=>a+(p.quando==="ja"&&v[i]>0?v[i]:0),0), ex=ps.reduce((a,p,i)=>a+(p.quando==="exito"&&v[i]>0?v[i]:0),0);
+  return ps.map((p,i)=>`<p class="${v[i]>0?"":"pend"}"><span>${i+1}. ${esc(HON_TIPOS[p.tipo])}</span><span class="num">${v[i]>0?real(v[i]):esc(honPend(p))}</span></p>`).join("")
+    +`<p class="soma"><span>Total previsto</span><span class="num">${real(ja+ex)}</span></p><p><span>Cobrar já</span><span class="num">${real(ja)}</span></p><p><span>Só no êxito</span><span class="num">${real(ex)}</span></p>`;
+}
+function honCampos(r,i){
+  const din=(n,rot,ph="0,00")=>campo(rot,`<input name="${n}${i}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(r[n])}">`);
+  const pct=campo("Percentual",`<input name="pct${i}" inputmode="decimal" autocomplete="off" placeholder="30" value="${esc(r.pct)}">`);
+  const meio=r.tipo==="atrasados"?`<div class="dupla">${pct}${din("base","Total dos atrasados, em reais")}</div>`
+    :r.tipo==="exito"?`<div class="dupla">${pct}${E.honEd?.exito==="ganhou"?din("base","Valor da condenação ou do acordo, em reais"):din("base","Valor esperado, se já souber","Em branco")}</div>`
+    :r.tipo==="fixo"?din("fixo","Valor em reais")
+    :`<div class="dupla">${campo("Quantos",`<input type="number" name="qtd${i}" min="1" max="120" inputmode="numeric" value="${esc(r.qtd)}">`)}${din("ref","Valor de cada um, em reais")}</div>`;
+  const quando=r.tipo==="exito"?`<div class="campo">Quando cobrar<span class="hon-fixo">Só no êxito</span></div>`:campo("Quando cobrar",`<select name="quando${i}">${opcoes([["ja","Cobrar já"],["exito","Só no êxito"]],r.quando)}</select>`);
+  return `<div class="hon-parte"><header><b>Parte ${i+1}: ${HON_TIPOS[r.tipo]}</b><button type="button" data-a="honsai" data-i="${i}" aria-label="Tirar a parte ${i+1}">Tirar</button></header>${meio}<div class="dupla">${quando}${campo("Em quantas parcelas",`<input type="number" name="parc${i}" min="1" max="60" inputmode="numeric" value="${esc(r.parc)}">`)}</div></div>`;
+}
+function janelaHon(){
+  const ed=E.honEd, c=cliente(ed.cli);
+  janela("Honorários de "+esc(c.nome),`<p class="dica" style="margin:0 0 12px">Junte quantas partes precisar. Cada parte é cobrada já ou só no êxito, em parcelas mensais.</p>
+  <div class="hon-poe">${Object.entries(HON_TIPOS).map(([k,n])=>`<button type="button" class="bt" data-a="honpoe" data-v="${k}">+ ${n}</button>`).join("")}</div>
+  <form data-f="hcontrato" data-cli="${c.id}" novalidate>${ed.partes.length?ed.partes.map(honCampos).join(""):`<div class="lista" style="margin-bottom:14px"><div class="vazio"><b>Nenhuma parte ainda</b>Escolha acima como os honorários serão cobrados.</div></div>`}
+  ${campo("1º vencimento do que é cobrado já",`<input type="date" name="dt" value="${ed.dt}">`)}<div class="hon-conta" id="honprev" aria-live="polite">${honPrevia()}</div>
+  <p class="dica">As cobranças entram em A receber. O pagamento pede comprovante, exceto dinheiro e cartão, e a situação da nota fiscal.</p><div class="erro" role="alert" hidden></div><button class="bt p cheio">Salvar honorários</button></form>`);
+}
+const honPode = id => {const c=cliente(+id);return podeFin()&&c&&areaOk(c.area)?c:null};
+Object.assign(A,{
+  hon(d){const c=honPode(d.id);if(!c)return;if(!E.contratos[c.id])return A.honedita(d);janela("Honorários de "+esc(c.nome),blocoHon(c))},
+  honedita(d){const c=honPode(d.id);if(!c)return;const ct=E.contratos[c.id];E.honEd={cli:c.id,exito:ct?.exito||"aguarda",dt:ct?.dt||util(30),partes:(ct?.partes||[]).map(honRasc)};janelaHon()},
+  honpoe(d){if(!E.honEd||!podeFin()||!HON_TIPOS[d.v])return;E.honEd.partes.push({id:"h"+(++seq),tipo:d.v,quando:d.v==="exito"?"exito":"ja",parc:"1",pct:d.v==="atrasados"?"30":d.v==="exito"?"20":"",base:"",fixo:"",qtd:d.v==="beneficios"?"1":"",ref:""});janelaHon();[...J.querySelectorAll(".hon-parte")].at(-1)?.scrollIntoView({block:"nearest"})},
+  honsai(d){if(!E.honEd||!podeFin())return;E.honEd.partes.splice(+d.i,1);janelaHon()},
+  honganhou(d){const c=honPode(d.id),ct=c&&E.contratos[c.id];if(!ct||ct.exito!=="aguarda")return;
+    const ps=ct.partes.filter(p=>p.quando==="exito");
+    janela("Ganhou: cobrar o êxito",`<p style="margin-bottom:14px"><b>${esc(c.nome)}</b>. As partes só no êxito viram cobrança em A receber.</p><form data-f="hganhou" data-cli="${c.id}" novalidate>${ps.map(p=>{const i=ct.partes.indexOf(p);return honValor(p)?`<p class="recado">${esc(HON_TIPOS[p.tipo])}: ${real(honValor(p))}, ${plural(p.parc,"parcela","parcelas")}</p>`:campo(esc(HON_TIPOS[p.tipo])+" ("+honPctTx(p.pct)+"): valor da condenação ou do acordo, em reais",`<input name="base${i}" inputmode="decimal" autocomplete="off" placeholder="0,00">`)}).join("")}${campo("1º vencimento",`<input type="date" name="dt" value="${util(10)}">`)}<div class="erro" role="alert" hidden></div><button class="bt p cheio">Abrir as cobranças do êxito</button></form>`)},
+  honperdeu(d){const c=honPode(d.id),ct=c&&E.contratos[c.id];if(!ct||ct.exito!=="aguarda")return;
+    confirmar("Não houve êxito?",`<b>${esc(c.nome)}</b><br>As partes só no êxito saem do total previsto e não serão cobradas. O que é cobrado já continua.`,"Sim, sem êxito",()=>{ct.exito="perdeu";J.close();desenhar();avisar("Contrato marcado sem êxito",()=>{ct.exito="aguarda"},"Marcou sem êxito os honorários de "+c.nome)})}
+});
+function enviarHon(form,v,k,er){
+  const c=honPode(form.dataset.cli); if(!c) return;
+  const old=E.contratos[c.id], antes=E.receber.slice();
+  const pago=id=>somaV(E.receber.filter(x=>x.hon===c.id&&x.parte===id&&x.pago));
+  if(k==="hcontrato"){
+    const ed=E.honEd; if(!ed||ed.cli!==c.id) return;
+    ed.partes.forEach((r,i)=>["pct","base","fixo","qtd","ref","quando","parc"].forEach(n=>{if((n+i) in v) r[n]=v[n+i]}));ed.dt=v.dt;
+    const ps=ed.partes.map(honLer), m=honValidar(ps,old?.exito); if(m) return er(m);
+    for(const p of old?old.partes:[]){const g=pago(p.id),n=ps.find(x=>x.id===p.id);
+      if(g&&!n) return er("A parte "+honRotulo(p)+" já recebeu "+real(g)+". Ela não pode sair do contrato.");
+      if(g&&p.quando!=="exito"&&n.quando==="exito") return er("A parte "+honRotulo(n)+" já recebeu "+real(g)+". Ela não pode passar para só no êxito.");
+      if(g&&honValor(n)!==null&&honValor(n)<g) return er("A parte "+honRotulo(n)+" já recebeu "+real(g)+". O valor não pode ficar menor.");}
+    const ct={dt:v.dt,exito:old?old.exito:"aguarda",dtExito:old&&old.dtExito,partes:ps};
+    E.contratos[c.id]=ct;gerarHon(c.id,ct);E.honEd=null;J.close();desenhar();
+    return avisar("Honorários salvos",()=>{if(old)E.contratos[c.id]=old;else delete E.contratos[c.id];E.receber=antes},(old?"Mudou":"Montou")+" os honorários de "+c.nome+": "+real(contaHon(c.id).previsto)+" previstos");
+  }
+  if(!old||old.exito!=="aguarda") return;
+  const ct={...old,exito:"ganhou",dtExito:v.dt,partes:old.partes.map(p=>({...p}))};
+  for(const [i,p] of ct.partes.entries()) if(p.quando==="exito"&&!honValor(p)){const b=centavos(v["base"+i]||"");if(!(b>0))return er("Informe o valor da condenação ou do acordo, por exemplo 25.000,00.");p.base=b}
+  E.contratos[c.id]=ct;gerarHon(c.id,ct);J.close();desenhar();
+  avisar("Êxito registrado. Cobranças abertas",()=>{E.contratos[c.id]=old;E.receber=antes},"Registrou êxito nos honorários de "+c.nome);
+}
+document.addEventListener("input",e=>{const f=e.target.closest('form[data-f="hcontrato"]');if(!f||!E.honEd)return;
+  const m=/^(pct|base|fixo|qtd|ref|quando|parc)(\d+)$/.exec(e.target.name);if(m&&E.honEd.partes[+m[2]])E.honEd.partes[+m[2]][m[1]]=e.target.value;else if(e.target.name==="dt")E.honEd.dt=e.target.value;
+  const p=$("#honprev");if(p)p.innerHTML=honPrevia()});
+/* == fim honorarios == */
 document.addEventListener("click",e=>{ if(e.target===J) return J.close(); const b=e.target.closest("[data-a]"); if(b) A[b.dataset.a](b.dataset,b); });
 document.addEventListener("submit",e=>{e.preventDefault();enviar(e.target)});
 const limparErro=e=>{const x=e.target.closest("form")?.querySelector(".erro");if(x)x.hidden=true};
@@ -1278,6 +2039,224 @@ document.addEventListener("input",e=>{const f=e.target.closest('form[data-f="cal
   if(n!=="valor") E.calc.c[n]=e.target.value; else {const v=centavos(e.target.value);if(v>0) E.calc.c.valor=v}});
 document.addEventListener("change",e=>{ limparErro(e);if(e.target.name==="logo") lerLogo(e.target.files[0]);if(e.target.name==="logde"){E.logDe=e.target.value;desenhar()}if(e.target.name==="bkdias"){const a=E.backup.dias;E.backup.dias=+e.target.value;desenhar();avisar("Lembrete de backup atualizado",()=>{E.backup.dias=a})}if(e.target.name==="avdias"||(e.target.name==="avhora"&&e.target.value)){const a=E.avisos[E.eu];E.avisos[E.eu]={...meuAviso(),...(e.target.name==="avdias"?{dias:+e.target.value}:{hora:e.target.value})};desenhar();avisar("Avisos atualizados",()=>{E.avisos[E.eu]=a})}if(e.target.name==="dep") $("#falta").hidden=!e.target.value;if(e.target.name==="forma") $("#comp").hidden=!pedeArq(e.target.value) });
 document.addEventListener("input",e=>{ if(e.target.name==="dias") mostrarSugestao(); if(e.target.id==="busca"){E.busca=e.target.value;$("#resultado").innerHTML=resultado()} });
+/* == documentos == */
+/* Lista de documentos da ficha do cliente, montada pelo tipo de caso. Qualquer pessoa da equipe muda a situação; cada mudança vai para a auditoria. */
+const DOC_BASE = {
+  prev:["Documento de identidade","CPF","Comprovante de residência","Procuração e contrato assinados","CNIS","Carteira de Trabalho (CTPS)"],
+  trab:["Documento de identidade e CPF","Comprovante de residência","Procuração e contrato assinados","Carteira de Trabalho (CTPS)","Contracheques"]};
+const DOC_MODELOS = {
+  basico:{a:"prev",n:"Só os documentos básicos",d:[]},
+  urbana:{a:"prev",n:"Aposentadoria urbana",d:["Todas as Carteiras de Trabalho","Carnês ou guias de contribuição","Processos anteriores no INSS"]},
+  especial:{a:"prev",n:"Aposentadoria especial",d:["PPP de cada empresa e período","LTCAT de cada empresa e período","CTPS do vínculo especial","Laudo técnico parecido, se precisar","Pedido de correção do PPP, se precisar"]},
+  rural:{a:"prev",n:"Aposentadoria rural",d:["Autodeclaração de segurado especial","Notas fiscais ou bloco de produtor","Certidões com a profissão de lavrador","Comprovantes de moradia no campo","Documentos do imóvel ou da parceria rural","Documentos do grupo familiar"]},
+  temporural:{a:"prev",n:"Tempo rural para somar",d:["Autodeclaração rural","Notas fiscais ou bloco de produtor","Certidões com a profissão de lavrador","Documentos escolares da época","Cadastro ou escritura do imóvel rural","Documentos do grupo familiar","Justificação administrativa, se precisar"]},
+  bpc:{a:"prev",n:"BPC (LOAS)",d:["CadÚnico atualizado","Documentos do grupo familiar","Comprovantes de renda da família","Comprovantes de despesas essenciais","Laudos e exames, se for BPC à pessoa com deficiência"]},
+  incap:{a:"prev",n:"Benefício por incapacidade",d:["Atestado médico atualizado","Laudos médicos","Exames","Receitas e remédios","Prontuários","Descrição do trabalho de costume","Último dia trabalhado"]},
+  pensao:{a:"prev",n:"Pensão por morte",d:["Certidão de óbito","Documentos do falecido","CNIS do falecido","Prova de casamento ou união estável","Documentos dos dependentes","Provas de dependência econômica","Processos do falecido no INSS"]},
+  maternidade:{a:"prev",n:"Salário-maternidade",d:["Certidão de nascimento ou atestado de gestação","Carnês ou guias de contribuição","Provas rurais, se for segurada especial","Termo de adoção ou guarda, se for o caso"]},
+  acidente:{a:"prev",n:"Auxílio-acidente",d:["Comunicação de Acidente de Trabalho (CAT)","Laudos e exames das sequelas","Prontuários do tratamento","Descrição do trabalho de costume","Documentos do acidente","Carta de concessão do benefício anterior"]},
+  pcd:{a:"prev",n:"Aposentadoria da pessoa com deficiência",d:["Laudos com a deficiência e a data de início","Exames e prontuários antigos","Documentos profissionais","Avaliação biopsicossocial","Documentos escolares ou funcionais da época"]},
+  reclusao:{a:"prev",n:"Auxílio-reclusão",d:["Certidão de recolhimento à prisão","Documentos do segurado preso","CNIS do segurado preso","Documentos dos dependentes","Provas de dependência econômica","Comprovantes de baixa renda"]},
+  pensaoesp:{a:"prev",n:"Pensão especial",d:["Documentos do fato que dá direito","Laudos, certidões ou registros oficiais","Provas da condição prevista em lei","Provas de dependência, se for o caso"]},
+  ctc:{a:"prev",n:"Certidão de tempo e averbação",d:["Certidão de tempo de contribuição (CTC)","Relação das remunerações","Atos de nomeação e exoneração","Declarações do regime de origem","Processo anterior no INSS"]},
+  rescisao:{a:"trab",n:"Rescisão e verbas rescisórias",d:["Termo de rescisão (TRCT)","Aviso prévio","Extrato do FGTS","Comprovante da multa de 40% do FGTS","Guias do seguro-desemprego","Comprovante do pagamento da rescisão"]},
+  horas:{a:"trab",n:"Horas extras",d:["Cartões de ponto","Escalas de trabalho","Mensagens ou e-mails com horários","Acordo de compensação ou banco de horas","Nomes e contatos de testemunhas"]},
+  insalub:{a:"trab",n:"Insalubridade ou periculosidade",d:["PPP","Laudos da empresa (LTCAT, PGR)","Fichas de entrega de EPI","Exames médicos do trabalho (ASO)","Descrição da função e do local","Fotos ou vídeos do local, se houver"]},
+  vinculo:{a:"trab",n:"Reconhecimento de vínculo",d:["Comprovantes de pagamento","Mensagens com ordens e horários","Fotos com uniforme ou crachá","Contrato de prestação de serviço ou notas fiscais","Nomes e contatos de testemunhas"]}};
+const DOC_ST = [["pendente","Pendente"],["pedido","Pedido ao cliente"],["recebido","Recebido"],["conferido","Conferido"]];
+const DOC_NOME = Object.fromEntries(DOC_ST), DOC_OUTROS = "Outros documentos";
+let docSeq = 0; /* contador próprio, para não mexer nos números do resto */
+const docModelos = area => Object.entries(DOC_MODELOS).filter(([,m])=>m.a===area).map(([k,m])=>[k,m.n]);
+/* sugere o modelo pelo texto do caso, como no sistema de origem */
+function docSugerido(c){
+  const v=(c.caso||"").toLocaleLowerCase("pt-BR"), t=r=>r.test(v);
+  if(c.area==="trab") return t(/horas? extras?/)?"horas":t(/insalub|periculos/)?"insalub":t(/v[íi]nculo/)?"vinculo":"rescisao";
+  if(t(/pens[ãa]o especial|anistiado|hansen|talidomida/)) return "pensaoesp";
+  if(t(/aposentadoria especial|atividade especial|\bppp\b|\bltcat\b/)) return "especial";
+  if(t(/rural/)) return t(/aposentadoria/)&&!t(/urbana|tempo/)?"rural":"temporural";
+  return t(/\bbpc\b|loas|assistencial/)?"bpc":t(/incapacidade|aux[íi]lio-doen[çc]a|invalidez/)?"incap":t(/pens[ãa]o por morte/)?"pensao":t(/maternidade/)?"maternidade":t(/acidente|sequela/)?"acidente":t(/defici[êe]ncia|\bpcd\b|vis[ãa]o monocular/)?"pcd":t(/reclus[ãa]o/)?"reclusao":t(/\bctc\b|averba[çc][ãa]o|certid[ãa]o de tempo/)?"ctc":t(/aposentadoria/)?"urbana":"basico";
+}
+/* nome sem diferença de maiúsculas e minúsculas, para achar o mesmo documento */
+const docChave = n => n.toLocaleLowerCase("pt-BR");
+/* monta a lista; ao trocar de modelo, o que tem o mesmo nome guarda a situação e o que já andou vai para "Outros documentos" */
+function docMontar(k,antes=[]){
+  const m=DOC_MODELOS[k], base=DOC_BASE[m.a], nomes=[...new Set([...base,...m.d])];
+  const itens=nomes.map(n=>{const v=antes.find(x=>docChave(x.n)===docChave(n));return v?{...v,n,g:base.includes(n)?"Documentos básicos":m.n}:{id:++docSeq,n,st:"pendente",g:base.includes(n)?"Documentos básicos":m.n}});
+  return {mod:k,itens:[...itens,...docSobra(k,antes).map(x=>({...x,g:DOC_OUTROS}))]};
+}
+/* o que não está no novo modelo e não pode sumir: incluído à mão ou com andamento */
+function docSobra(k,antes){
+  const m=DOC_MODELOS[k], nomes=[...DOC_BASE[m.a],...m.d].map(docChave);
+  return antes.filter(x=>!nomes.includes(docChave(x.n))&&(x.g===DOC_OUTROS||x.st!=="pendente"));
+}
+const docLista = id => E.docs[id];
+const docConta = l => {const n=k=>l.itens.filter(x=>x.st===k).length;return {tot:l.itens.length,pendente:n("pendente"),pedido:n("pedido"),recebido:n("recebido"),conferido:n("conferido"),chegou:n("recebido")+n("conferido")}};
+function docsCliente(c){
+  const l=docLista(c.id), cab=`<header><h2>Lista de documentos</h2>${l?`<span>${esc(DOC_MODELOS[l.mod].n)}</span>`:""}</header>`;
+  if(!l) return `<section class="grupo docs" id="docs">${cab}<div class="caixa"><p class="suave" style="margin-bottom:14px">Escolha o tipo de caso. A lista sai pronta e dá para incluir outros documentos depois.</p>${campo("Tipo de caso",`<select id="docmod">${opcoes(docModelos(c.area),docSugerido(c))}</select>`)}<button class="bt p" data-a="docmontar" data-cli="${c.id}">Montar a lista</button></div></section>`;
+  const n=docConta(l), pct=k=>n.tot?n[k]/n.tot*100:0, grupos=[...new Set(l.itens.map(x=>x.g))];
+  const linha=x=>`<div class="linha com-folga doc"><span class="corpo"><b>${esc(x.n)}</b>${x.st!=="pendente"&&x.por?`<small>${DOC_NOME[x.st]} por ${esc(pessoa(x.por).nome)} em ${curta(x.em)}</small>`:""}</span><select class="docst st-${x.st}" data-cli="${c.id}" data-id="${x.id}" aria-label="Situação: ${esc(x.n)}">${opcoes(DOC_ST,x.st)}</select></div>`;
+  return `<section class="grupo docs" id="docs">${cab}<div class="docs-resumo"><b class="num">${n.chegou} de ${n.tot}</b><span>${n.chegou===n.tot&&n.conferido===n.tot?"documentos conferidos. Lista completa.":"documentos já chegaram"}</span></div>`
+    +`<div class="docs-barra" role="progressbar" aria-label="Documentos que já chegaram" aria-valuemin="0" aria-valuemax="${n.tot}" aria-valuenow="${n.chegou}"><i class="conferido" style="width:${pct("conferido")}%"></i><i class="recebido" style="width:${pct("recebido")}%"></i><i class="pedido" style="width:${pct("pedido")}%"></i></div>`
+    +`<div class="docs-legenda"><span><i class="conferido"></i>${plural(n.conferido,"conferido","conferidos")}</span><span><i class="recebido"></i>${plural(n.recebido,"recebido","recebidos")}, falta conferir</span><span><i class="pedido"></i>${plural(n.pedido,"pedido ao cliente","pedidos ao cliente")}</span><span><i></i>${plural(n.pendente,"pendente","pendentes")}</span></div>`
+    +grupos.map(g=>`<h3 class="docs-g">${esc(g)}</h3><div class="lista">${l.itens.filter(x=>x.g===g).map(linha).join("")}</div>`).join("")
+    +`<div class="docs-mais"><label class="campo">Incluir outro documento<input id="docnovo" maxlength="80" autocomplete="off" placeholder="Ex.: Laudo do sindicato" value="${esc(E.docRasc[c.id]||"")}" data-cli="${c.id}"></label><button class="bt" data-a="docnovo" data-cli="${c.id}">Incluir</button></div>`
+    +`<button class="bt" data-a="doctrocar" data-cli="${c.id}">Trocar o tipo de caso</button></section>`;
+}
+const docPode = () => !!E.eu&&!soFin(); /* qualquer pessoa da equipe que abre a ficha */
+Object.assign(A,{
+  docmontar(d){const c=cliente(+d.cli),k=$("#docmod")?.value,m=DOC_MODELOS[k];if(!docPode()||!c||!m||m.a!==c.area||docLista(c.id))return;
+    E.docs[c.id]=docMontar(k);desenhar();avisar("Lista montada: "+m.n,()=>{delete E.docs[c.id]},"Montou a lista de documentos de "+c.nome+": "+m.n)},
+  doctrocar(d){const c=cliente(+d.cli),l=docLista(c.id);if(!docPode()||!l)return;
+    janela("Trocar o tipo de caso",`<p class="suave" style="margin-bottom:16px">${esc(c.nome)}. Documentos com o mesmo nome guardam a situação. Os que você incluiu à mão continuam.</p><p class="suave" id="docsai" hidden style="margin-bottom:16px"></p>${campo("Tipo de caso",`<select id="docmod2" data-cli="${c.id}">${opcoes(docModelos(c.area),l.mod)}</select>`)}<button class="bt p cheio" data-a="doctrocou" data-cli="${c.id}">Trocar a lista</button>`)},
+  doctrocou(d){const c=cliente(+d.cli),l=docLista(c.id),k=J.querySelector("#docmod2")?.value,m=DOC_MODELOS[k];if(!docPode()||!l||!m||m.a!==c.area)return;
+    J.close();if(k===l.mod)return;E.docs[c.id]=docMontar(k,l.itens);desenhar();avisar("Lista trocada para "+m.n,()=>{E.docs[c.id]=l},"Trocou a lista de documentos de "+c.nome+" de "+DOC_MODELOS[l.mod].n+" para "+m.n)},
+  docnovo(d){const c=cliente(+d.cli),l=docLista(c.id),i=$("#docnovo"),n=(i?.value||"").trim().replace(/\s+/g," ");if(!docPode()||!l)return;
+    if(!n){i?.focus();return avisar("Escreva o nome do documento")}
+    if(l.itens.some(x=>docChave(x.n)===docChave(n)))return avisar("Esse documento já está na lista");
+    const x={id:++docSeq,n,st:"pendente",g:DOC_OUTROS};l.itens.push(x);delete E.docRasc[c.id];desenhar();avisar("Documento incluído",()=>{l.itens=l.itens.filter(y=>y!==x)},"Incluiu o documento "+n+" na lista de "+c.nome)},
+  docst(d,s){const c=cliente(+d.cli),l=c&&docLista(c.id),x=l&&l.itens.find(y=>y.id===+d.id),v=s.value;if(!docPode()||!x||!DOC_NOME[v]||x.st===v)return;
+    const a={st:x.st,por:x.por,em:x.em};Object.assign(x,{st:v,por:E.eu,em:HOJE});desenhar();$(`select.docst[data-id="${x.id}"]`)?.focus();
+    avisar(x.n+": "+DOC_NOME[v].toLowerCase(),()=>Object.assign(x,a),"Mudou o documento "+x.n+" de "+c.nome+" de "+DOC_NOME[a.st].toLowerCase()+" para "+DOC_NOME[v].toLowerCase())}
+});
+document.addEventListener("change",e=>{const s=e.target.closest?.("select.docst");if(s)A.docst(s.dataset,s)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="docnovo"){e.preventDefault();$('[data-a="docnovo"]')?.click()}});
+/* o rascunho de "Incluir outro documento" fica guardado, para não sumir quando a ficha é redesenhada */
+document.addEventListener("input",e=>{if(e.target.id==="docnovo")E.docRasc[e.target.dataset.cli]=e.target.value});
+/* na janela de troca, diz quantos documentos com andamento vão para "Outros documentos" */
+function docAviso(){const s=J.querySelector("#docmod2"),p=J.querySelector("#docsai"),l=s&&docLista(+s.dataset.cli);if(!p||!l)return;
+  const n=s.value===l.mod?0:docSobra(s.value,l.itens).filter(x=>x.g!==DOC_OUTROS).length;
+  p.hidden=!n;p.textContent=n?(n===1?"1 documento que já andou não está nesse tipo de caso. Ele vai para Outros documentos, com a situação guardada.":n+" documentos que já andaram não estão nesse tipo de caso. Eles vão para Outros documentos, com a situação guardada."):""}
+document.addEventListener("change",e=>{if(e.target.id==="docmod2")docAviso()});
+/* exemplo: duas fichas já com lista, as outras esperando o tipo de caso */
+E.docs = {}; E.docRasc = {};
+E.docs[1]=docMontar("rural");E.docs[6]=docMontar("pensao");
+[[1,{"Documento de identidade":"conferido",CPF:"conferido","Comprovante de residência":"recebido","Procuração e contrato assinados":"conferido",CNIS:"recebido","Autodeclaração de segurado especial":"pedido","Notas fiscais ou bloco de produtor":"pedido"}],
+ [6,{"Documento de identidade":"conferido",CPF:"conferido","Certidão de óbito":"pedido","Documentos do falecido":"recebido"}]].forEach(([id,m])=>E.docs[id].itens.forEach(x=>{if(m[x.n])Object.assign(x,{st:m[x.n],por:m[x.n]==="pedido"?"d":cliente(id).quem,em:util(-3)})}));
+/* == leitores == */
+/* Leitores de PDF do INSS: carta de concessão, Histórico de Créditos e requisição de RPV.
+   Demonstração: o protótipo não lê o arquivo. Mostra dados inventados, com o grau de certeza de cada campo,
+   para a pessoa conferir e confirmar. Como no sistema real, só a sócia e quem cuida do financeiro leem os PDFs. */
+E.pdfInss={}; E.leitor=null;
+const LEITORES={
+  carta:{n:"Carta de concessão",t:"carta de concessão",l:"NB, espécie, DIB, DIP, data do despacho e renda mensal",mb:15},
+  hist:{n:"Histórico de Créditos",t:"Histórico de Créditos",l:"NB, espécie, DIB, DCB, DIP, renda e cada crédito ou desconto do pagamento",mb:20},
+  rpv:{n:"Requisição de RPV",t:"requisição de RPV",l:"número da requisição, processo, principal, juros e valor bruto",mb:15}};
+const CERTEZA={alta:["","Certeza alta"],media:["prazo","Certeza média"],baixa:["volta","Certeza baixa"]};
+const podeLerInss = c => !!c&&c.area==="prev"&&areaOk("prev")&&podeFin()&&menu().includes("clientes");
+const ESPECIES=[["incapacidade","31 - Auxílio por incapacidade temporária"],["especial","46 - Aposentadoria especial"],["pensão","21 - Pensão por morte"],["idade","41 - Aposentadoria por idade"]];
+const especieDe = c => (ESPECIES.find(([k])=>c.caso.toLowerCase().includes(k))||["","Benefício previdenciário"])[1];
+const nbOk = s => /^\d{3}\.?\d{3}\.?\d{3}-?\d$/.test(String(s).trim());
+const nbFmt = s => {const d=String(s).replace(/\D/g,"");return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6,9)+"-"+d[9]};
+const mesAno = m => m?m.slice(5)+"/"+m.slice(0,4):"";
+const somaRub = (l,n) => l.filter(r=>r.n===n).reduce((s,r)=>s+r.v,0);
+/* mesma regra do sistema real para a certeza geral da leitura */
+function certGeral(tipo,v,rub){
+  if(tipo==="carta") return v.nb&&v.renda&&(v.dib||v.dip)?"alta":v.nb||v.renda?"media":"baixa";
+  if(tipo==="hist"){const liq=somaRub(rub,"C")-somaRub(rub,"D");return liq>0&&v.nb&&rub.length?"alta":liq>0?"media":"baixa"}
+  return v.bruto&&(v.num||v.proc)?"alta":v.bruto?"media":"baixa";
+}
+/* dados inventados, sempre os mesmos para o mesmo cliente */
+function exemploInss(c,tipo){
+  const nb=nbFmt(String(900000000+c.id%100000000)+c.id%10), esp=especieDe(c), temp=esp.startsWith("31"),
+    renda=temp?218450:c.caso.includes("rural")?162100:274390, dib=iso(daqui(-150)), dip=iso(daqui(-40)), comp=dip.slice(0,7), ant=iso(daqui(-75)).slice(0,7);
+  if(tipo==="carta") return {v:{nb,esp,dib,dip,desp:iso(daqui(-45)),renda},cert:{nb:"alta",esp:"alta",dib:"alta",dip:"alta",desp:"media",renda:"alta"}};
+  if(tipo==="hist") return {comp,v:{nb,esp,dib,dcb:temp?iso(daqui(75)):"",dip,renda,pago:iso(daqui(-12))},cert:{nb:"alta",esp:"alta",dib:"alta",dcb:temp?"media":"alta",dip:"alta",renda:"alta",pago:"media"},
+    rub:[{cod:"101",d:"Valor total de MR do período",comp,v:renda,n:"C",g:"alta"},{cod:"104",d:"Diferença de mensalidade de meses anteriores",comp:ant,v:renda*3,n:"C",g:"media"},
+      {cod:"216",d:"Consignação de empréstimo bancário",comp,v:Math.round(renda*.3),n:"D",g:"alta"},{cod:"268",d:"Desconto de associação",comp,v:3790,n:"D",g:"alta"}]};
+  const principal=1845320+c.id*10000, juros=98410;
+  return {v:{num:"20264000"+String(c.id).padStart(4,"0"),proc:(E.publicacoes.find(p=>p.cli===c.id)||{}).proc||String(c.id).padStart(7,"0")+"-00.2026.4.04.0000",principal,juros,bruto:principal+juros},
+    cert:{num:"alta",proc:"alta",principal:"alta",juros:"media",bruto:"alta"}};
+}
+const seloCert = g => `<span class="selo ${CERTEZA[g][0]}">${CERTEZA[g][1]}</span>`;
+const campoLido = (rot,g,inp) => `<label class="campo${g==="alta"?"":" lt-confira"}"><span class="lt-rot">${rot}${seloCert(g)}</span>${inp}</label>`;
+function janelaLeitor(){
+  const L=E.leitor, c=cliente(L.cli), T=LEITORES[L.tipo];
+  if(L.passo===1) return janela("Ler PDF do INSS",`<p class="suave" style="margin:-8px 0 14px">${esc(c.nome)}, ${esc(c.caso)}</p>
+    <p class="lt-demo"><b>Demonstração.</b> O protótipo não lê o PDF de verdade. Depois de escolher o arquivo, ele mostra dados inventados para você ver como fica a conferência.</p>
+    <div class="troca lt-tipos" role="group" aria-label="Qual documento">${Object.entries(LEITORES).map(([k,x])=>`<button type="button" data-a="leitortipo" data-v="${k}" aria-pressed="${k===L.tipo}">${x.n}</button>`).join("")}</div>
+    <p class="dica" style="margin:0 0 16px">Lê ${T.l}. PDF de até ${T.mb} MB, baixado ${L.tipo==="rpv"?"do processo":"do Meu INSS"}.</p>
+    <div class="bts"><label class="bt p">Escolher o PDF<input class="oculto" type="file" name="pdfinss" accept="application/pdf,.pdf"></label><button type="button" class="bt" data-a="leitorexemplo">Usar PDF de exemplo</button></div>
+    <div class="erro" role="alert" id="lt-erro" style="margin:12px 0 0" hidden></div><p class="dica" style="margin:14px 0 0">O arquivo não sai do seu aparelho.</p>`);
+  const x=L.lido, v=x.v, cert=x.cert, g=certGeral(L.tipo,v,x.rub||[]), n=Object.values(cert).concat((x.rub||[]).map(r=>r.g)).filter(k=>k!=="alta").length;
+  const tx=(k,rot,extra="")=>campoLido(rot,cert[k],`<input name="${k}" autocomplete="off" value="${esc(v[k])}" ${extra}>`);
+  const dt=(k,rot)=>campoLido(rot,cert[k],`<input type="date" name="${k}" value="${v[k]}">`);
+  const din=(k,rot)=>campoLido(rot,cert[k],`<input name="${k}" inputmode="decimal" autocomplete="off" value="${nu(v[k])}">`);
+  let corpo;
+  if(L.tipo==="carta") corpo=tx("nb","NB",'inputmode="numeric"')+tx("esp","Espécie")+`<div class="dupla">${dt("dib","DIB")}${dt("dip","DIP")}${dt("desp","Data do despacho")}${din("renda","Renda mensal")}</div>`;
+  else if(L.tipo==="hist"){const b=somaRub(x.rub,"C"),d=somaRub(x.rub,"D");
+    corpo=tx("nb","NB",'inputmode="numeric"')+tx("esp","Espécie")+`<div class="dupla">${dt("dib","DIB")}${dt("dcb","DCB, se tiver")}${dt("dip","DIP")}${din("renda","Renda mensal")}</div>`+dt("pago","Data do pagamento")
+      +`<section class="lt-rubs"><h3>Créditos e descontos de ${mesAno(x.comp)}</h3><div class="lista">${x.rub.map(r=>`<div class="lt-rub"><span class="lt-cod num">${r.cod}</span><span class="corpo"><b>${esc(r.d)}</b><small>Competência ${mesAno(r.comp)}${r.g==="alta"?"":". "+CERTEZA[r.g][1]+": confira"}</small></span><span class="valor num${r.n==="D"?" lt-desc":""}">${r.n==="D"?"− ":"+ "}${real(r.v)}</span></div>`).join("")}</div>
+      <dl class="lt-somas"><div><dt>Bruto</dt><dd class="num">${real(b)}</dd></div><div><dt>Descontos</dt><dd class="num">− ${real(d)}</dd></div><div><dt>Líquido</dt><dd class="num">${real(b-d)}</dd></div></dl></section>`}
+  else corpo=tx("num","Número da requisição",'inputmode="numeric"')+tx("proc","Processo")+`<div class="dupla">${din("principal","Principal")}${din("juros","Juros")}</div>`+din("bruto","Valor bruto (principal mais juros)");
+  janela("Conferir "+T.t,`<p class="lt-demo"><b>Demonstração.</b> ${L.exemplo?"Estes dados vêm do PDF de exemplo e são inventados.":"O arquivo "+esc(L.arq)+" não foi lido de verdade. Os dados abaixo são inventados."}</p>
+    <div class="lt-geral">${seloCert(g)}<span>Leitura geral</span></div><p class="dica" style="margin:0 0 16px">Confira cada campo com o PDF e corrija o que precisar.${n?" "+plural(n,"item tem","itens têm")+" certeza menor e "+(n===1?"está marcado":"estão marcados")+" com uma faixa.":""}</p>
+    <form data-f="leitor" novalidate>${corpo}<label class="marcar"><input type="checkbox" name="conferi"><span>Conferi os dados com o PDF</span></label><div class="erro" role="alert" hidden></div>
+    <div class="bts"><button class="bt p">Confirmar e levar para a ficha</button><button type="button" class="bt" data-a="leitorvolta">Ler outro PDF</button></div></form>`);
+}
+function lerPdfInss(nome,exemplo){
+  const L=E.leitor, c=L&&cliente(L.cli);
+  if(!L||!podeLerInss(c)) return;
+  Object.assign(L,{passo:2,arq:nome,exemplo,lido:exemploInss(c,L.tipo)});
+  anotar(`Leu o PDF ${nome} (${LEITORES[L.tipo].n}, demonstração) de ${c.nome}`);
+  janelaLeitor();
+}
+function enviarLeitor(form,v,er){
+  const L=E.leitor, c=L&&cliente(L.cli);
+  if(!L||L.passo!==2||!podeLerInss(c)) return;
+  const x={};
+  if(L.tipo!=="rpv"){
+    if(!nbOk(v.nb)) return er("O NB tem 10 números, como 000.000.000-0.");
+    if(!v.esp.trim()) return er("Escreva a espécie do benefício.");
+    if(!v.dib||!v.dip) return er("Preencha a DIB e a DIP.");
+    if(v.dip<v.dib) return er("A DIP não pode ser antes da DIB.");
+    if(v.dcb&&v.dcb<v.dib) return er("A DCB não pode ser antes da DIB.");
+    x.renda=centavos(v.renda);if(!(x.renda>0)) return er("Informe a renda mensal, por exemplo 1.621,00.");
+    Object.assign(x,{nb:nbFmt(v.nb),esp:v.esp.trim(),dib:v.dib,dip:v.dip});
+    if(L.tipo==="carta") x.desp=v.desp||"";
+    else{const r=L.lido.rub,b=somaRub(r,"C"),d=somaRub(r,"D");Object.assign(x,{dcb:v.dcb||"",pago:v.pago||"",comp:L.lido.comp,rub:r,bruto:b,desc:d,liq:b-d})}
+  } else {
+    const p=centavos(v.principal), j=v.juros.trim()?centavos(v.juros):0, b=centavos(v.bruto);
+    if(!v.num.trim()) return er("Escreva o número da requisição.");
+    if(!/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(v.proc.trim())) return er("O processo segue o modelo 0000000-00.0000.0.00.0000.");
+    if(!(p>0)) return er("Informe o principal, por exemplo 18.453,20.");
+    if(!(j>=0)) return er("Informe os juros ou deixe 0,00.");
+    if(!(b>0)) return er("Informe o valor bruto.");
+    if(p+j!==b) return er(`Principal mais juros dá ${real(p+j)}, mas o bruto está ${real(b)}. Confira com o PDF.`);
+    Object.assign(x,{num:v.num.trim(),proc:v.proc.trim(),principal:p,juros:j,bruto:b});
+  }
+  if(!v.conferi) return er("Marque que você conferiu os dados com o PDF.");
+  Object.assign(x,{arq:L.arq,por:E.eu,em:HOJE});
+  const tipo=L.tipo, d=E.pdfInss[c.id]||(E.pdfInss[c.id]={}), a=d[tipo];
+  d[tipo]=x;E.leitor=null;J.close();desenhar();
+  avisar("Dados levados para a ficha",()=>{if(a)d[tipo]=a;else delete d[tipo]},`Confirmou a leitura do PDF do INSS (${LEITORES[tipo].n}) de ${c.nome}`);
+}
+function leitoresFicha(c){
+  if(c.area!=="prev") return "";
+  const d=E.pdfInss[c.id]||{}, $v=x=>podeFin()?real(x):"Só quem cuida do financeiro vê", dd=s=>s?longa(s):"Não informada";
+  const quem=x=>`<small class="suave peq">Conferido por ${esc(pessoa(x.por).nome)} em ${longa(x.em)}. Arquivo: ${esc(x.arq)}</small>`;
+  const ben=x=>`<dt>NB</dt><dd class="num">${esc(x.nb)}</dd><dt>Espécie</dt><dd>${esc(x.esp)}</dd><dt>DIB</dt><dd>${dd(x.dib)}</dd>`;
+  const b=[];
+  if(d.carta){const x=d.carta;b.push(`<div class="lt-doc"><h3>Carta de concessão</h3><dl class="ficha">${ben(x)}<dt>DIP</dt><dd>${dd(x.dip)}</dd><dt>Despacho</dt><dd>${x.desp?longa(x.desp):"Não informado"}</dd><dt>Renda mensal</dt><dd class="num">${$v(x.renda)}</dd></dl>${quem(x)}</div>`)}
+  if(d.hist){const x=d.hist;b.push(`<div class="lt-doc"><h3>Histórico de Créditos</h3><p class="lt-situ${x.pago?"":" espera"}">${x.pago?"Pagamento feito em "+longa(x.pago):"Benefício implantado, aguardando a data do pagamento"}</p><dl class="ficha">${ben(x)}<dt>DCB</dt><dd>${x.dcb?longa(x.dcb):"Sem data de fim"}</dd><dt>DIP</dt><dd>${dd(x.dip)}</dd><dt>Renda mensal</dt><dd class="num">${$v(x.renda)}</dd><dt>Competência</dt><dd class="num">${mesAno(x.comp)}</dd><dt>Bruto</dt><dd class="num">${$v(x.bruto)}</dd><dt>Descontos</dt><dd class="num">${$v(x.desc)}</dd><dt>Líquido</dt><dd class="num">${$v(x.liq)}</dd></dl>${quem(x)}</div>`)}
+  if(d.rpv){const x=d.rpv;b.push(`<div class="lt-doc"><h3>Requisição de RPV</h3><dl class="ficha"><dt>Número</dt><dd class="num">${esc(x.num)}</dd><dt>Processo</dt><dd class="num">${esc(x.proc)}</dd><dt>Principal</dt><dd class="num">${$v(x.principal)}</dd><dt>Juros</dt><dd class="num">${$v(x.juros)}</dd><dt>Bruto</dt><dd class="num">${$v(x.bruto)}</dd></dl>${quem(x)}</div>`)}
+  return `<section class="grupo lt-ficha"><header><h2>Dados do INSS</h2></header><div class="caixa">${b.join("")||'<p class="suave" style="margin-bottom:12px">Nenhum PDF do INSS conferido ainda.</p>'}${podeLerInss(c)?`<button class="bt" data-a="lerinss" data-id="${c.id}">Ler PDF do INSS</button>`:'<p class="dica" style="margin:0">Só a sócia ou quem cuida do financeiro lê os PDFs do INSS.</p>'}</div></section>`;
+}
+Object.assign(A,{
+  lerinss(d){const c=cliente(+d.id);if(!podeLerInss(c))return avisar("Só a sócia ou quem cuida do financeiro lê os PDFs do INSS");E.leitor={cli:c.id,tipo:"carta",passo:1};janelaLeitor()},
+  leitortipo(d){if(!E.leitor||!LEITORES[d.v])return;E.leitor.tipo=d.v;E.leitor.passo=1;janelaLeitor()},
+  leitorexemplo(){if(E.leitor)lerPdfInss({carta:"carta-de-concessao-exemplo.pdf",hist:"historico-de-creditos-exemplo.pdf",rpv:"requisicao-rpv-exemplo.pdf"}[E.leitor.tipo],true)},
+  leitorvolta(){if(!E.leitor)return;E.leitor.passo=1;janelaLeitor()}
+});
+document.addEventListener("change",e=>{
+  if(e.target.name!=="pdfinss"||!E.leitor) return;
+  const f=e.target.files[0], er=$("#lt-erro"), mb=LEITORES[E.leitor.tipo].mb, ruim=m=>{er.textContent=m;er.hidden=false};
+  if(!f) return;
+  if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)) return ruim("Escolha um arquivo em PDF.");
+  if(f.size>mb*1024*1024) return ruim(`O PDF passa de ${mb} MB. Baixe de novo e tente outra vez.`);
+  lerPdfInss(f.name,false);
+});
+/* == fim leitores == */
 desenhar();
 </script>
 </body>
